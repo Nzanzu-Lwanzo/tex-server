@@ -1,4 +1,9 @@
-import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import {
+  Injectable,
+  OnModuleInit,
+  OnModuleDestroy,
+  Logger,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, RedisClientType } from 'redis';
 import { Socket } from 'socket.io';
@@ -6,6 +11,7 @@ import { Socket } from 'socket.io';
 @Injectable()
 export class StoreService implements OnModuleInit, OnModuleDestroy {
   private client: RedisClientType | undefined;
+  private readonly logger = new Logger();
 
   constructor(private readonly config: ConfigService) {}
 
@@ -21,7 +27,7 @@ export class StoreService implements OnModuleInit, OnModuleDestroy {
     }).connect();
 
     if (client.isReady && client.isOpen) {
-      console.log('Redis is ready !');
+      this.logger.log('Redis is ready', StoreService.name);
       this.client = client;
     }
   }
