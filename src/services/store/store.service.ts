@@ -10,4 +10,8 @@ export class StoreService {
   removeDisconnectedUser(socket: Socket) {
     console.log('Disconnected user, save in Redis >>> ', socket.id);
   }
+
+  async getConnectedUsers() {
+    return await Promise.resolve([]);
+  }
 }
