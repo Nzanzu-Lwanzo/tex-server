@@ -16,8 +16,10 @@ services:
       ]
     volumes:
       - tex_storage:/data
-    expose:
-      - '6379'
+
+    # TODO : In production, don't expose to the host
+    ports:
+      - '6379:6379'
     healthcheck:
       test:
         [
