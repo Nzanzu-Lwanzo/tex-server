@@ -9,9 +9,6 @@ export class RoomEntity extends BaseEntity {
   name: string;
 
   @Prop({ type: 'string[]' })
-  messages: string[];
-
-  @Prop({ type: 'string[]' })
   users: string[];
 
   @Prop({ type: 'date' })

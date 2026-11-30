@@ -10,12 +10,22 @@ export class RoomRepository {
     private readonly roomRepo: Repository<RoomEntity & EntityData>,
   ) {}
 
-  async create(users: string[], messages: string[], name?: string) {
+  // This supposes a room only contains 2 users (for now)
+  async create({ u1, u2 }: { u1: string; u2: string }, name?: string) {
+    const room = await this.roomRepo
+      .search()
+      .where('users')
+      .contains(u1)
+      .and('users')
+      .contains(u2)
+      .return.first();
+
+    if (room?.id) return room;
+
     // Let the id be auto-generated
     return await this.roomRepo.save({
       name: name || 'chat room',
-      users,
-      messages,
+      users: [u1, u2],
       createdAt: new Date(),
     });
   }

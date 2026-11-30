@@ -9,4 +9,14 @@ export class MessageRepository {
     @InjectRepository(MessageEntity)
     private readonly messageRepo: Repository<MessageEntity & EntityData>,
   ) {}
+
+  async create(text: string, senderID: string, roomID: string) {
+    // Let the id be auto-generated
+    return await this.messageRepo.save({
+      text,
+      senderID,
+      createdAt: new Date(),
+      roomID,
+    });
+  }
 }
