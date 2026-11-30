@@ -7,6 +7,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UserModule } from './services/repositories/user/user.module';
 import redisConfig from './lib/config/redis.config';
 import { RedisOmModule } from '@alpha018/nestjs-redisom';
+import { UserEntity } from './services/repositories/user/user.entity';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { RedisOmModule } from '@alpha018/nestjs-redisom';
         };
       },
     }),
+    RedisOmModule.forFeature([UserEntity]),
     UserModule,
   ],
   providers: [AppService, AppGateway],
