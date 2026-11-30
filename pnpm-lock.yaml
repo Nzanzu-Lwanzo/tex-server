@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  redis-om@0.4.7: da52f28ac0f381974ac4453c7752944fdc51b7036b675861af577d517f6f0847
+
 importers:
 
   .:
@@ -37,7 +40,7 @@ importers:
         version: 6.4.0
       redis-om:
         specifier: ^0.4.7
-        version: 0.4.7
+        version: 0.4.7(patch_hash=da52f28ac0f381974ac4453c7752944fdc51b7036b675861af577d517f6f0847)
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -3368,7 +3371,7 @@ snapshots:
       '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.6.3)(@nestjs/websockets@11.2.12)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/platform-express': 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(rxjs@7.8.2)
       redis: 6.4.0
-      redis-om: 0.4.7
+      redis-om: 0.4.7(patch_hash=da52f28ac0f381974ac4453c7752944fdc51b7036b675861af577d517f6f0847)
       reflect-metadata: 0.2.2
       rxjs: 7.8.2
     transitivePeerDependencies:
@@ -6381,7 +6384,7 @@ snapshots:
 
   readdirp@4.1.2: {}
 
-  redis-om@0.4.7:
+  redis-om@0.4.7(patch_hash=da52f28ac0f381974ac4453c7752944fdc51b7036b675861af577d517f6f0847):
     dependencies:
       jsonpath-plus: 10.4.0
       just-clone: 6.2.0
