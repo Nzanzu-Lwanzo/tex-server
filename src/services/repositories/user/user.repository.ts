@@ -49,4 +49,10 @@ export class UserRepository {
       .not.equalTo(deviceID)
       .return.all();
   }
+
+  async getConnectedSockets(deviceID: string) {
+    const users = await this.getConnectedUsers(deviceID);
+    const socketIds = users.map((user) => user.socketId);
+    return socketIds;
+  }
 }
