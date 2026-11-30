@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { Socket } from 'socket.io';
-import { StoreService } from 'src/services/store/store.service';
+import { RedisService } from 'src/services/redis/redis.service';
 
 @Injectable()
 export class UserRepository {
-  constructor(private readonly storeService: StoreService) {}
+  constructor(private readonly RedisService: RedisService) {}
 
   saveConnectedUser(socket: Socket) {
     console.log('Connected user, save in Redis >>> ', socket.id);
