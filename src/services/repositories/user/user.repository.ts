@@ -40,7 +40,13 @@ export class UserRepository {
     };
   }
 
-  async getConnectedUsers() {
-    return await Promise.resolve([]);
+  async getConnectedUsers(deviceID: string) {
+    return await this.userRepo
+      .search()
+      .where('isConnected')
+      .is.true()
+      .and('id')
+      .not.equalTo(deviceID)
+      .return.all();
   }
 }

@@ -5,7 +5,7 @@ import { UserRepository } from 'src/services/repositories/user/user.repository';
 export class ApiService {
   constructor(private readonly userRepository: UserRepository) {}
 
-  async findAllConnectedUsers() {
-    return await this.userRepository.getConnectedUsers();
+  async findAllConnectedUsers(deviceID: string) {
+    return await this.userRepository.getConnectedUsers(deviceID);
   }
 }
