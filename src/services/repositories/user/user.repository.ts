@@ -11,12 +11,33 @@ export class UserRepository {
     private readonly userRepo: Repository<UserEntity & EntityData>,
   ) {}
 
-  saveConnectedUser(socket: Socket) {
-    console.log('Connected user, save in Redis >>> ', socket.id);
+  async saveConnectedUser(socket: Socket) {
+    const id = socket.handshake.auth.id as string;
+    const user = await this.userRepo.save(id, {
+      ...this.formatUserData(socket, true),
+    });
+
+    return user;
   }
 
-  removeDisconnectedUser(socket: Socket) {
-    console.log('Disconnected user, save in Redis >>> ', socket.id);
+  async removeDisconnectedUser(socket: Socket) {
+    const id = socket.handshake.auth.id as string;
+    const user = await this.userRepo.save(id, {
+      ...this.formatUserData(socket, false),
+    });
+
+    return user;
+  }
+
+  private formatUserData(socket: Socket, isConnected: boolean): UserEntity {
+    const id = socket.handshake.auth.id as string;
+    return {
+      id,
+      name: socket.handshake.auth.name as string,
+      isConnected,
+      lastConnected: new Date(),
+      socketId: socket.id,
+    };
   }
 
   async getConnectedUsers() {

@@ -13,8 +13,8 @@ export class UserEntity extends BaseEntity {
   socketId: string;
 
   @Prop({ type: 'date' })
-  lastConnected: string;
+  lastConnected: Date;
 
   @Prop({ type: 'boolean' })
-  isConnected: string;
+  isConnected: boolean;
 }

@@ -13,11 +13,11 @@ import { UserRepository } from './services/repositories/user/user.repository';
 export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
   constructor(private readonly userRepository: UserRepository) {}
 
-  handleConnection(client: Socket) {
-    this.userRepository.saveConnectedUser(client);
+  async handleConnection(client: Socket) {
+    await this.userRepository.saveConnectedUser(client);
   }
 
-  handleDisconnect(client: Socket) {
-    this.userRepository.removeDisconnectedUser(client);
+  async handleDisconnect(client: Socket) {
+    await this.userRepository.removeDisconnectedUser(client);
   }
 }
