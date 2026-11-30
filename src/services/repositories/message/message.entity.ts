@@ -12,5 +12,8 @@ export class MessageEntity extends BaseEntity {
   createdAt: Date;
 
   @Prop({ type: 'string' })
+  senderID: string;
+
+  @Prop({ type: 'string' })
   roomID: string;
 }
