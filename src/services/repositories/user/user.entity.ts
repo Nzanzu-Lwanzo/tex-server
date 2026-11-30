@@ -2,12 +2,19 @@ import { BaseEntity, Prop, Schema } from '@alpha018/nestjs-redisom';
 
 @Schema({ name: 'user', indexName: 'idx_user' })
 export class UserEntity extends BaseEntity {
+  // Unique device ID generated on the client and sent with each request.
   @Prop({ type: 'string' })
   id: string;
+
+  @Prop({ type: 'string' })
+  name: string;
 
   @Prop({ type: 'string' })
   socketId: string;
 
   @Prop({ type: 'date' })
   lastConnected: string;
+
+  @Prop({ type: 'boolean' })
+  isConnected: string;
 }
