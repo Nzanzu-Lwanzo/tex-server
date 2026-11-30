@@ -13,7 +13,4 @@ export class MessageEntity extends BaseEntity {
 
   @Prop({ type: 'string' })
   senderID: string;
-
-  @Prop({ type: 'string' })
-  roomID: string;
 }
