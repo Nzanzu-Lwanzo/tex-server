@@ -8,6 +8,7 @@ import { UserModule } from './services/repositories/user/user.module';
 import redisConfig from './lib/config/redis.config';
 import { RedisOmModule } from '@alpha018/nestjs-redisom';
 import { DeviceGuard } from './lib/guards/device.guard';
+import { MessageModule } from './services/repositories/message/message.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { DeviceGuard } from './lib/guards/device.guard';
       },
     }),
     UserModule,
+    MessageModule,
   ],
   providers: [AppService, AppGateway, DeviceGuard],
 })
