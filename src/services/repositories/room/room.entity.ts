@@ -5,6 +5,9 @@ export class RoomEntity extends BaseEntity {
   @Prop({ type: 'string' })
   id: string;
 
+  @Prop({ type: 'string' })
+  name: string;
+
   @Prop({ type: 'string[]' })
   messages: string[];
 
