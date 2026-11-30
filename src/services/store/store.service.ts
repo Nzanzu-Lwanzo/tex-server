@@ -6,7 +6,6 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, RedisClientType } from 'redis';
-import { Socket } from 'socket.io';
 
 @Injectable()
 export class StoreService implements OnModuleInit, OnModuleDestroy {
@@ -14,8 +13,6 @@ export class StoreService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger();
 
   constructor(private readonly config: ConfigService) {}
-
-  // ***************** Hooks
 
   async onModuleInit() {
     const redisUsername = this.config.getOrThrow<string>('redis.username');
@@ -34,19 +31,5 @@ export class StoreService implements OnModuleInit, OnModuleDestroy {
 
   onModuleDestroy() {
     this.client?.destroy();
-  }
-
-  // *************************
-
-  saveConnectedUser(socket: Socket) {
-    console.log('Connected user, save in Redis >>> ', socket.id);
-  }
-
-  removeDisconnectedUser(socket: Socket) {
-    console.log('Disconnected user, save in Redis >>> ', socket.id);
-  }
-
-  async getConnectedUsers() {
-    return await Promise.resolve([]);
   }
 }

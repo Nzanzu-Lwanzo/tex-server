@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { StoreService } from 'src/services/store/store.service';
+import { UserRepository } from 'src/services/repositories/user/user.repository';
 
 @Injectable()
 export class ApiService {
-  constructor(private readonly storeService: StoreService) {}
+  constructor(private readonly userRepository: UserRepository) {}
 
   async findAllConnectedUsers() {
-    return await this.storeService.getConnectedUsers();
+    return await this.userRepository.getConnectedUsers();
   }
 }

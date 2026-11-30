@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { StoreModule } from './services/store/store.module';
 import { ApiModule } from './api/api.module';
 import { ConfigModule } from '@nestjs/config';
+import { UserModule } from './services/repositories/user/user.module';
 import redisConfig from './lib/config/redis.config';
 
 @Module({
@@ -15,6 +16,7 @@ import redisConfig from './lib/config/redis.config';
       cache: true,
       load: [redisConfig],
     }),
+    UserModule,
   ],
   providers: [AppService, AppGateway],
 })

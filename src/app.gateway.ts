@@ -5,19 +5,19 @@ import {
 } from '@nestjs/websockets';
 import { corsOptions } from './lib/cors';
 import { Socket } from 'socket.io';
-import { StoreService } from './services/store/store.service';
+import { UserRepository } from './services/repositories/user/user.repository';
 
 @WebSocketGateway({
   cors: corsOptions,
 })
 export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
-  constructor(private readonly storeService: StoreService) {}
+  constructor(private readonly userRepository: UserRepository) {}
 
   handleConnection(client: Socket) {
-    this.storeService.saveConnectedUser(client);
+    this.userRepository.saveConnectedUser(client);
   }
 
   handleDisconnect(client: Socket) {
-    this.storeService.removeDisconnectedUser(client);
+    this.userRepository.removeDisconnectedUser(client);
   }
 }
