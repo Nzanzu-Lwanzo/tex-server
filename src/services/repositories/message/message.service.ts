@@ -19,4 +19,15 @@ export class MessageRepository {
       roomID,
     });
   }
+
+  async findAll(sendeeID: string, senderID: string) {
+    return await this.messageRepo
+      .search()
+      .where('users')
+      .contains(sendeeID)
+      .and('users')
+      .contains(senderID)
+      .sortBy('createdAt', 'DESC')
+      .return.all();
+  }
 }

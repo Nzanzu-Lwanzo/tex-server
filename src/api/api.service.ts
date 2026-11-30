@@ -1,11 +1,19 @@
 import { Injectable } from '@nestjs/common';
+import { MessageRepository } from 'src/services/repositories/message/message.service';
 import { UserRepository } from 'src/services/repositories/user/user.repository';
 
 @Injectable()
 export class ApiService {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(
+    private readonly userRepository: UserRepository,
+    private readonly messageRepository: MessageRepository,
+  ) {}
 
   async findAllConnectedUsers(deviceID: string) {
     return await this.userRepository.getConnectedUsers(deviceID);
+  }
+
+  async findChatMessages(sendeeID: string, senderID: string) {
+    return await this.messageRepository.findAll(sendeeID, senderID);
   }
 }

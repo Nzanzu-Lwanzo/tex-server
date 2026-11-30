@@ -1,4 +1,10 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiService } from './api.service';
 import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
@@ -11,5 +17,14 @@ export class ApiController {
   @Get('/connected')
   async findAllConnectedUsers(@RawHeaders('X-Device-ID') deviceID: string) {
     return await this.apiService.findAllConnectedUsers(deviceID);
+  }
+
+  @UseGuards(DeviceGuard)
+  @Get('/chat/:id/messages')
+  async findChatMessages(
+    @Param('id', ParseUUIDPipe) sendeeID: string,
+    @RawHeaders('X-Device-ID') senderID: string,
+  ) {
+    return await this.apiService.findChatMessages(sendeeID, senderID);
   }
 }
