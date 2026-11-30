@@ -7,6 +7,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UserModule } from './services/repositories/user/user.module';
 import redisConfig from './lib/config/redis.config';
 import { RedisOmModule } from '@alpha018/nestjs-redisom';
+import { DeviceGuard } from './lib/guards/device.guard';
 
 @Module({
   imports: [
@@ -31,6 +32,6 @@ import { RedisOmModule } from '@alpha018/nestjs-redisom';
     }),
     UserModule,
   ],
-  providers: [AppService, AppGateway],
+  providers: [AppService, AppGateway, DeviceGuard],
 })
 export class AppModule {}
