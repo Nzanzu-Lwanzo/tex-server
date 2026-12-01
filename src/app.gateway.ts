@@ -41,11 +41,22 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
   ) {
     const id = client.handshake.auth.id as string;
+    const name = client.handshake.auth.name as string;
     if (!id) throw new WsException('Invalid authentication state.');
 
     const message = await this.messageRepository.create(
-      data.text,
+      { id, text: data.text },
       id,
+      data.sendee.id,
+    );
+
+    console.log(
+      name,
+      ' sent ',
+      message.text,
+      ' to ',
+      data.sendee.name,
+      ' <> ',
       data.sendee.id,
     );
 

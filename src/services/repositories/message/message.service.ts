@@ -2,7 +2,6 @@ import { InjectRepository } from '@alpha018/nestjs-redisom';
 import { Injectable } from '@nestjs/common';
 import { MessageEntity } from './message.entity';
 import { EntityData, Repository } from 'redis-om';
-import { v4 } from 'uuid';
 
 @Injectable()
 export class MessageRepository {
@@ -11,10 +10,15 @@ export class MessageRepository {
     private readonly messageRepo: Repository<MessageEntity & EntityData>,
   ) {}
 
-  async create(text: string, senderID: string, sendeeID: string) {
+  async create(
+    // The id is client-side generated for optimistic update purposes
+    { text, id }: { text: string; id: string },
+    senderID: string,
+    sendeeID: string,
+  ) {
     // Let the id be auto-generated
     return await this.messageRepo.save({
-      id: v4(),
+      id,
       text,
       sendeeID,
       senderID,

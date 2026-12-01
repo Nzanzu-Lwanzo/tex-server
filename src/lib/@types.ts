@@ -6,4 +6,5 @@ export interface IReceivedMessage {
     socketId: string;
   };
   text: string;
+  id: string;
 }
