@@ -25,14 +25,12 @@ export class MessageRepository {
   async findAll(u1: string, u2: string) {
     return await this.messageRepo
       .search()
-      .where('senderID')
-      .equalTo(u1)
-      .and('sendeeID')
-      .equalTo(u2)
-      .or('senderID')
-      .equalTo(u2)
-      .and('sendeeID')
-      .equalTo(u1)
+      .where((search) =>
+        search.where('senderID').equalTo(u1).and('sendeeID').equalTo(u2),
+      )
+      .or((search) =>
+        search.where('senderID').equalTo(u2).and('sendeeID').equalTo(u1),
+      )
       .sortBy('createdAt', 'DESC')
       .return.all();
   }
