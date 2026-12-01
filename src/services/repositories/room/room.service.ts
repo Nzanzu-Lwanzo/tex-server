@@ -2,6 +2,7 @@ import { InjectRepository } from '@alpha018/nestjs-redisom';
 import { Injectable } from '@nestjs/common';
 import { RoomEntity } from './room.entity';
 import { EntityData, Repository } from 'redis-om';
+import { v4 } from 'uuid';
 
 @Injectable()
 export class RoomRepository {
@@ -24,6 +25,7 @@ export class RoomRepository {
     return (
       room ||
       (await this.roomRepo.save({
+        id: v4(),
         name: name || 'chat room',
         users: [u1, u2],
         createdAt: new Date(),
