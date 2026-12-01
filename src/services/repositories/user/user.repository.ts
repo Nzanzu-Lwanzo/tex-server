@@ -11,6 +11,14 @@ export class UserRepository {
     private readonly userRepo: Repository<UserEntity & EntityData>,
   ) {}
 
+  async create(deviceID: string, deviceName: string) {
+    return await this.userRepo.save({
+      id: deviceID,
+      name: deviceName,
+      isConnected: true,
+    });
+  }
+
   async saveConnectedUser(socket: Socket) {
     const id = socket.handshake.auth.id as string;
     const user = await this.userRepo.save(id, {

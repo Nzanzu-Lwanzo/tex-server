@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { MessageRepository } from 'src/services/repositories/message/message.service';
 import { UserRepository } from 'src/services/repositories/user/user.repository';
+import { RegisterDeviceDto } from './api.dtos';
 
 @Injectable()
 export class ApiService {
@@ -19,5 +20,9 @@ export class ApiService {
 
   async findUser(deviceID: string) {
     return await this.userRepository.getOneUser(deviceID);
+  }
+
+  async registerUser(dto: RegisterDeviceDto) {
+    return await this.userRepository.create(dto.id, dto.name);
   }
 }

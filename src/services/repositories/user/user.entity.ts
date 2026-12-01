@@ -9,11 +9,13 @@ export class UserEntity extends BaseEntity {
   @Prop({ type: 'string' })
   name: string;
 
+  // Not needed to create a new user
   @Prop({ type: 'string' })
-  socketId: string;
+  socketId?: string;
 
+  // Not needed to create a new user
   @Prop({ type: 'date' })
-  lastConnected: Date;
+  lastConnected?: Date;
 
   @Prop({ type: 'boolean' })
   isConnected: boolean;

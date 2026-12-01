@@ -1,14 +1,18 @@
 import {
+  Body,
   Controller,
   Get,
   Param,
   ParseUUIDPipe,
+  Post,
   UseGuards,
+  ValidationPipe,
 } from '@nestjs/common';
 import { ApiService } from './api.service';
 import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
 import { WsException } from '@nestjs/websockets';
+import { RegisterDeviceDto } from './api.dtos';
 
 @Controller('api')
 export class ApiController {
@@ -35,5 +39,11 @@ export class ApiController {
     const user = await this.apiService.findUser(deviceID);
     if (!user) throw new WsException('User not found.');
     return user;
+  }
+
+  @Post('/register')
+  async registerUser(@Body(ValidationPipe) dto: RegisterDeviceDto) {
+    console.log(dto);
+    return await this.apiService.registerUser(dto);
   }
 }
