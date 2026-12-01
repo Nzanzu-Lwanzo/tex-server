@@ -28,7 +28,7 @@ export class UserRepository {
     return user;
   }
 
-  async removeDisconnectedUser(socket: Socket) {
+  async saveDisconnectedUser(socket: Socket) {
     const id = socket.handshake.auth.id as string;
     const user = await this.userRepo.save(id, {
       ...this.formatUserData(socket, false),
