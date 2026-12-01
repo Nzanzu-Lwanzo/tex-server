@@ -5,6 +5,5 @@ export interface IReceivedMessage {
     name: string;
     socketId: string;
   };
-  roomID?: string; // id of the room (might not exists, so we use sendee)
   text: string;
 }
