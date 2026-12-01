@@ -51,9 +51,10 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     );
 
     console.log(
+      `[ ${client.id} ] >>>`,
       name,
       ' sent ',
-      message.text,
+      `" ${message.text} "`,
       ' to ',
       data.sendee.name,
       ' <> ',
