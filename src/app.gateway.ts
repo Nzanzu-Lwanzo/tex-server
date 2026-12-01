@@ -35,7 +35,7 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     client.broadcast.emit('useroffline', user);
   }
 
-  @SubscribeMessage('newmessage')
+  @SubscribeMessage('message')
   async receiveMessage(
     @MessageBody() data: IReceivedMessage,
     @ConnectedSocket() client: Socket,
