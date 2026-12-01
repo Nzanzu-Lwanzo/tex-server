@@ -40,9 +40,17 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @MessageBody() data: IReceivedMessage,
     @ConnectedSocket() client: Socket,
   ) {
-    // Get users auth info
     const id = client.handshake.auth.id as string;
     if (!id) throw new WsException('Invalid authentication state.');
-    return await Promise.resolve([]);
+
+    const message = await this.messageRepository.create(
+      data.text,
+      id,
+      data.sendee.id,
+    );
+
+    if (!message) throw new WsException('Failed saving, resend.');
+
+    client.to(data.sendee.socketId).emit('new-message', message);
   }
 }
