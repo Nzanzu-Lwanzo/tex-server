@@ -51,6 +51,6 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
     if (!message) throw new WsException('Failed saving, resend.');
 
-    client.to(data.sendee.socketId).emit('new-message', message);
+    this.server.to(data.sendee.socketId).emit('message', message);
   }
 }
