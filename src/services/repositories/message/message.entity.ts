@@ -8,7 +8,7 @@ export class MessageEntity extends BaseEntity {
   @Prop({ type: 'text', indexed: true })
   text: string;
 
-  @Prop({ type: 'date' })
+  @Prop({ type: 'date', sortable: true })
   createdAt: Date;
 
   @Prop({ type: 'string' })
