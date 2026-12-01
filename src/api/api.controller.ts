@@ -3,8 +3,10 @@ import {
   Controller,
   Get,
   Param,
+  ParseBoolPipe,
   ParseUUIDPipe,
   Post,
+  Query,
   UseGuards,
   ValidationPipe,
 } from '@nestjs/common';
@@ -19,9 +21,13 @@ export class ApiController {
   constructor(private readonly apiService: ApiService) {}
 
   @UseGuards(DeviceGuard)
-  @Get('/connected')
-  async findAllConnectedUsers(@RawHeaders('X-Device-ID') deviceID: string) {
-    return await this.apiService.findAllConnectedUsers(deviceID);
+  @Get('/users')
+  async findAllUsers(
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Query('connected', new ParseBoolPipe({ optional: true }))
+    connected?: boolean,
+  ) {
+    return await this.apiService.findAllUsers(deviceID, connected);
   }
 
   @UseGuards(DeviceGuard)

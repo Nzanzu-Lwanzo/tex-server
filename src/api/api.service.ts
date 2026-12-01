@@ -10,8 +10,8 @@ export class ApiService {
     private readonly messageRepository: MessageRepository,
   ) {}
 
-  async findAllConnectedUsers(deviceID: string) {
-    return await this.userRepository.getConnectedUsers(deviceID);
+  async findAllUsers(deviceID: string, connected?: boolean) {
+    return await this.userRepository.findAllUsers(deviceID, connected);
   }
 
   async findChatMessages(sendeeID: string, senderID: string) {

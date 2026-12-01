@@ -48,14 +48,20 @@ export class UserRepository {
     };
   }
 
+  async findAllUsers(deviceID: string, connected?: boolean) {
+    const search = this.userRepo.search();
+
+    if (connected === true) {
+      search.where('isConnected').is.true();
+    } else if (connected === false) {
+      search.where('isConnected').is.false();
+    }
+
+    return await search.and('id').not.equalTo(deviceID).return.all();
+  }
+
   async getConnectedUsers(deviceID: string) {
-    return await this.userRepo
-      .search()
-      .where('isConnected')
-      .is.true()
-      .and('id')
-      .not.equalTo(deviceID)
-      .return.all();
+    return await this.findAllUsers(deviceID, true);
   }
 
   async getConnectedSockets(deviceID: string) {
