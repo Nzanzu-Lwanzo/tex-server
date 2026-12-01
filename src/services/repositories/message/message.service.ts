@@ -31,7 +31,7 @@ export class MessageRepository {
       .or((search) =>
         search.where('senderID').equalTo(u2).and('sendeeID').equalTo(u1),
       )
-      .sortBy('createdAt', 'DESC')
+      .sortBy('createdAt', 'ASC')
       .return.all();
   }
 }
