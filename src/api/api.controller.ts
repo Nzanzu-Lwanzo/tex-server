@@ -8,6 +8,7 @@ import {
 import { ApiService } from './api.service';
 import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
+import { WsException } from '@nestjs/websockets';
 
 @Controller('api')
 export class ApiController {
@@ -26,5 +27,13 @@ export class ApiController {
     @RawHeaders('X-Device-ID') senderID: string,
   ) {
     return await this.apiService.findChatMessages(sendeeID, senderID);
+  }
+
+  @UseGuards(DeviceGuard)
+  @Get('/device/:id')
+  async findUser(@Param('id', ParseUUIDPipe) deviceID: string) {
+    const user = await this.apiService.findUser(deviceID);
+    if (!user) throw new WsException('User not found.');
+    return user;
   }
 }
