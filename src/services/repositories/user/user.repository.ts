@@ -55,4 +55,8 @@ export class UserRepository {
     const socketIds = users.map((user) => user.socketId);
     return socketIds;
   }
+
+  async getOneUser(deviceID: string) {
+    return await this.userRepo.fetch(deviceID);
+  }
 }
