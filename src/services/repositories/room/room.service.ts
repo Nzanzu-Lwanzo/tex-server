@@ -20,13 +20,14 @@ export class RoomRepository {
       .contains(u2)
       .return.first();
 
-    if (room?.id) return room;
-
     // Let the id be auto-generated
-    return await this.roomRepo.save({
-      name: name || 'chat room',
-      users: [u1, u2],
-      createdAt: new Date(),
-    });
+    return (
+      room ||
+      (await this.roomRepo.save({
+        name: name || 'chat room',
+        users: [u1, u2],
+        createdAt: new Date(),
+      }))
+    );
   }
 }
