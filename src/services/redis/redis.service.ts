@@ -19,11 +19,17 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     const redisPassword = this.config.getOrThrow<string>('redis.password');
     const redisHost = this.config.getOrThrow<string>('redis.host');
 
-    const client = await createClient({
-      url: `redis://${redisUsername}:${redisPassword}@${redisHost}:6379`,
-    }).connect();
+    let client: RedisClientType | undefined = undefined;
 
-    if (client.isReady && client.isOpen) {
+    try {
+      client = await createClient({
+        url: `redis://${redisUsername}:${redisPassword}@${redisHost}:6379`,
+      }).connect();
+    } catch {
+      this.logger.error('Failed to create Redis client', RedisService.name);
+    }
+
+    if (client?.isReady && client?.isOpen) {
       this.logger.log('Redis is ready', RedisService.name);
       this.client = client;
     }
