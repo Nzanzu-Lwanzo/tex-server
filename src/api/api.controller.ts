@@ -1,7 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseBoolPipe,
   ParseUUIDPipe,
@@ -51,5 +54,13 @@ export class ApiController {
   async registerUser(@Body(ValidationPipe) dto: RegisterDeviceDto) {
     console.log(dto);
     return await this.apiService.registerUser(dto);
+  }
+
+  @UseGuards(DeviceGuard)
+  @Delete('/unregister')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteUser(@RawHeaders('X-Device-ID', ParseUUIDPipe) deviceID: string) {
+    await this.apiService.unregisterAccount(deviceID);
+    return;
   }
 }

@@ -38,4 +38,14 @@ export class MessageRepository {
       .sortBy('createdAt', 'ASC')
       .return.all();
   }
+
+  async deleteAllMessagesBy(userID: string) {
+    const ids = await this.messageRepo
+      .search()
+      .where('senderID')
+      .equalTo(userID)
+      .allIds();
+
+    return await this.messageRepo.remove(ids);
+  }
 }

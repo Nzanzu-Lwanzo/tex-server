@@ -25,4 +25,8 @@ export class ApiService {
   async registerUser(dto: RegisterDeviceDto) {
     return await this.userRepository.create(dto.id, dto.name);
   }
+
+  async unregisterAccount(deviceID: string) {
+    return await this.userRepository.deleteUser(deviceID);
+  }
 }

@@ -3,16 +3,18 @@ import { Injectable } from '@nestjs/common';
 import { Socket } from 'socket.io';
 import { UserEntity } from './user.entity';
 import { Repository, type EntityData } from 'redis-om';
+import { MessageRepository } from '../message/message.service';
 
 @Injectable()
 export class UserRepository {
   constructor(
     @InjectRepository(UserEntity)
-    private readonly userRepo: Repository<UserEntity & EntityData>,
+    private readonly userRepository: Repository<UserEntity & EntityData>,
+    private readonly messageRepository: MessageRepository,
   ) {}
 
   async create(deviceID: string, deviceName: string) {
-    return await this.userRepo.save({
+    return await this.userRepository.save(deviceID, {
       id: deviceID,
       name: deviceName,
       isConnected: true,
@@ -21,7 +23,7 @@ export class UserRepository {
 
   async saveConnectedUser(socket: Socket) {
     const id = socket.handshake.auth.id as string;
-    const user = await this.userRepo.save(id, {
+    const user = await this.userRepository.save(id, {
       ...this.formatUserData(socket, true),
     });
 
@@ -30,7 +32,7 @@ export class UserRepository {
 
   async saveDisconnectedUser(socket: Socket) {
     const id = socket.handshake.auth.id as string;
-    const user = await this.userRepo.save(id, {
+    const user = await this.userRepository.save(id, {
       ...this.formatUserData(socket, false),
     });
 
@@ -49,7 +51,7 @@ export class UserRepository {
   }
 
   async findAllUsers(deviceID: string, connected?: boolean) {
-    const search = this.userRepo.search();
+    const search = this.userRepository.search();
 
     if (connected === true) {
       search.where('isConnected').is.true();
@@ -71,6 +73,13 @@ export class UserRepository {
   }
 
   async getOneUser(deviceID: string) {
-    return await this.userRepo.fetch(deviceID);
+    return await this.userRepository.fetch(deviceID);
+  }
+
+  async deleteUser(deviceID: string) {
+    return await Promise.all([
+      this.userRepository.remove(deviceID),
+      this.messageRepository.deleteAllMessagesBy(deviceID),
+    ]);
   }
 }
