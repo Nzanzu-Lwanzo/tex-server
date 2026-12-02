@@ -4,26 +4,33 @@ import { Socket } from 'socket.io';
 import { UserEntity } from './user.entity';
 import { Repository, type EntityData } from 'redis-om';
 import { MessageRepository } from '../message/message.service';
+import slug from 'slug';
 
 @Injectable()
 export class UserRepository {
   constructor(
     @InjectRepository(UserEntity)
-    private readonly userRepository: Repository<UserEntity & EntityData>,
-    private readonly messageRepository: MessageRepository,
+    private readonly userRepo: Repository<UserEntity & EntityData>,
+    private readonly messageRepo: MessageRepository,
   ) {}
 
   async create(deviceID: string, deviceName: string) {
-    return await this.userRepository.save(deviceID, {
-      id: deviceID,
-      name: deviceName,
-      isConnected: true,
-    });
+    const codename = slug(deviceName);
+    const exists = await this.getUserByCodename(codename);
+    return (
+      exists ||
+      (await this.userRepo.save(deviceID, {
+        id: deviceID,
+        name: deviceName,
+        codename,
+        isConnected: true,
+      }))
+    );
   }
 
   async saveConnectedUser(socket: Socket) {
     const id = socket.handshake.auth.id as string;
-    const user = await this.userRepository.save(id, {
+    const user = await this.userRepo.save(id, {
       ...this.formatUserData(socket, true),
     });
 
@@ -32,7 +39,7 @@ export class UserRepository {
 
   async saveDisconnectedUser(socket: Socket) {
     const id = socket.handshake.auth.id as string;
-    const user = await this.userRepository.save(id, {
+    const user = await this.userRepo.save(id, {
       ...this.formatUserData(socket, false),
     });
 
@@ -51,7 +58,7 @@ export class UserRepository {
   }
 
   async findAllUsers(deviceID: string, connected?: boolean) {
-    const search = this.userRepository.search();
+    const search = this.userRepo.search();
 
     if (connected === true) {
       search.where('isConnected').is.true();
@@ -73,13 +80,21 @@ export class UserRepository {
   }
 
   async getOneUser(deviceID: string) {
-    return await this.userRepository.fetch(deviceID);
+    return await this.userRepo.fetch(deviceID);
   }
 
   async deleteUser(deviceID: string) {
     return await Promise.all([
-      this.userRepository.remove(deviceID),
-      this.messageRepository.deleteAllMessagesBy(deviceID),
+      this.userRepo.remove(deviceID),
+      this.messageRepo.deleteAllMessagesBy(deviceID),
     ]);
+  }
+
+  private async getUserByCodename(codename: string) {
+    return await this.userRepo
+      .search()
+      .where('codename')
+      .equals(codename)
+      .first();
   }
 }

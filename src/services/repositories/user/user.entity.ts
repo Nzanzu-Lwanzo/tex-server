@@ -9,6 +9,9 @@ export class UserEntity extends BaseEntity {
   @Prop({ type: 'string' })
   name: string;
 
+  @Prop({ type: 'string', indexed: true })
+  codename?: string;
+
   // Not needed to create a new user
   @Prop({ type: 'string' })
   socketId?: string;
