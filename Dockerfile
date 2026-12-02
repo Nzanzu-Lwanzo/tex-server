@@ -4,6 +4,7 @@ FROM node:24.14.0-alpine AS base
 # Enable pnpm through Corepack
 # (see package.json => "packageManager" for version resolution)
 # Read https://corepack.org/#What%20is 
+RUN npm install -g corepack
 RUN corepack enable
 
 WORKDIR /app
