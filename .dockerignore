@@ -1,0 +1,48 @@
+# All credits to ChatGPT for generating this content for me
+
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build output
+dist
+build
+coverage
+.nest
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Version control
+.git
+.gitignore
+
+# Logs
+*.log
+logs
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Tests
+test
+tests
+__tests__
+
+# Docker
+Dockerfile*
+docker-compose*
+.docker
+
+# Documentation
+README*
+*.md
