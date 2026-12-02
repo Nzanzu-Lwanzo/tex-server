@@ -28,6 +28,7 @@ import { MessageModule } from './services/repositories/message/message.module';
 
         return {
           url: `redis://${redisUsername}:${redisPassword}@${redisHost}:6379`,
+          disableOfflineQueue: true,
         };
       },
     }),
