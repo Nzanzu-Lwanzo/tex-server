@@ -16,6 +16,7 @@ FROM base AS dependencies
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
+COPY .husky ./.husky
 
 RUN pnpm ci
 
