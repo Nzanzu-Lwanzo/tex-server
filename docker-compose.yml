@@ -1,0 +1,36 @@
+services:
+  redis:
+    image: redis/redis-stack-server:7.4.0-v8
+    restart: unless-stopped
+    container_name: tex-redis
+    command:
+      [
+        'redis-stack-server',
+        '--save',
+        '20',
+        '1',
+        '--loglevel',
+        'warning',
+        '--requirepass',
+        '${REDIS_PASSWORD}',
+      ]
+    volumes:
+      - tex_storage:/data
+
+    # TODO : In production, don't expose to the host
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'redis-cli --no-auth-warning -a "${REDIS_PASSWORD}" ping | grep -q PONG',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  tex_storage:
+    driver: local

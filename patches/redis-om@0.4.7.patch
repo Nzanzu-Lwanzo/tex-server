@@ -1,0 +1,13 @@
+diff --git a/dist/index.js b/dist/index.js
+index 5bf3a760d6dc35af195f788063300946eb07d8f9..30ef56f829e5d66aa9e21dc2bf8e60ab81a46ec6 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1590,7 +1590,7 @@ var Repository = class {
+         this.client.dropIndex(this.#schema.indexName)
+       ]);
+     } catch (e) {
+-      if (e instanceof Error && (e.message === "Unknown Index name" || e.message === "Unknown index name")) {
++      if (e instanceof Error && (e.message === "Unknown Index name" || e.message === "Unknown index name" || /^(?:[^:]+: )?no such index$/i.test(e.message))) {
+       } else {
+         throw e;
+       }

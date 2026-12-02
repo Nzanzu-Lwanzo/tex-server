@@ -1,12 +1,55 @@
-import { Controller, Get } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseBoolPipe,
+  ParseUUIDPipe,
+  Post,
+  Query,
+  UseGuards,
+  ValidationPipe,
+} from '@nestjs/common';
 import { ApiService } from './api.service';
+import { DeviceGuard } from 'src/lib/guards/device.guard';
+import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
+import { WsException } from '@nestjs/websockets';
+import { RegisterDeviceDto } from './api.dtos';
 
 @Controller('api')
 export class ApiController {
   constructor(private readonly apiService: ApiService) {}
 
-  @Get('/connected')
-  async findAllConnectedUsers() {
-    return await this.apiService.findAllConnectedUsers();
+  @UseGuards(DeviceGuard)
+  @Get('/users')
+  async findAllUsers(
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Query('connected', new ParseBoolPipe({ optional: true }))
+    connected?: boolean,
+  ) {
+    return await this.apiService.findAllUsers(deviceID, connected);
+  }
+
+  @UseGuards(DeviceGuard)
+  @Get('/chat/:id/messages')
+  async findChatMessages(
+    @Param('id', ParseUUIDPipe) sendeeID: string,
+    @RawHeaders('X-Device-ID') senderID: string,
+  ) {
+    return await this.apiService.findChatMessages(sendeeID, senderID);
+  }
+
+  @UseGuards(DeviceGuard)
+  @Get('/device/:id')
+  async findUser(@Param('id', ParseUUIDPipe) deviceID: string) {
+    const user = await this.apiService.findUser(deviceID);
+    if (!user) throw new WsException('User not found.');
+    return user;
+  }
+
+  @Post('/register')
+  async registerUser(@Body(ValidationPipe) dto: RegisterDeviceDto) {
+    console.log(dto);
+    return await this.apiService.registerUser(dto);
   }
 }

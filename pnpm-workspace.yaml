@@ -1,2 +1,4 @@
 allowBuilds:
   '@parcel/watcher': true
+patchedDependencies:
+  redis-om@0.4.7: patches/redis-om@0.4.7.patch
