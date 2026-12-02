@@ -1,0 +1,56 @@
+
+FROM node:24.14.0-alpine AS base
+
+# Enable pnpm through Corepack
+# (see package.json => "packageManager" for version resolution)
+# Read https://corepack.org/#What%20is 
+RUN corepack enable
+
+WORKDIR /app
+
+# -------------------------
+# Dependencies
+# -------------------------
+FROM base AS dependencies
+
+COPY package.json pnpm-lock.yaml ./
+
+RUN pnpm install --frozen-lockfile
+
+# -------------------------
+# Build
+# -------------------------
+FROM base AS build
+
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY . .
+
+RUN pnpm build
+
+# Remove development dependencies
+RUN pnpm prune --prod
+
+# -------------------------
+# Production
+# -------------------------
+FROM node:24.14.0-alpine AS production
+
+ENV NODE_ENV=production
+
+WORKDIR /app
+
+# Copy production dependencies
+COPY --from=build /app/node_modules ./node_modules
+
+# Copy package metadata
+COPY --from=build /app/package.json ./package.json
+
+# Copy compiled application
+COPY --from=build /app/dist ./dist
+
+# Run as non-root user
+USER node
+
+EXPOSE 5500
+
+CMD ["node", "dist/main.js"]
