@@ -27,11 +27,13 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   async handleConnection(client: Socket) {
     const user = await this.userRepository.saveConnectedUser(client);
+    if (!user) return client.disconnect(true);
     client.broadcast.emit('useronline', user);
   }
 
   async handleDisconnect(client: Socket) {
     const user = await this.userRepository.saveDisconnectedUser(client);
+    if (!user) return;
     client.broadcast.emit('useroffline', user);
   }
 

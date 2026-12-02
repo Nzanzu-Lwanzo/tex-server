@@ -29,28 +29,34 @@ export class UserRepository {
   }
 
   async saveConnectedUser(socket: Socket) {
-    const id = socket.handshake.auth.id as string;
-    const user = await this.userRepo.save(id, {
-      ...this.formatUserData(socket, true),
-    });
-
-    return user;
+    return await this.saveSocketState(socket, true);
   }
 
   async saveDisconnectedUser(socket: Socket) {
-    const id = socket.handshake.auth.id as string;
-    const user = await this.userRepo.save(id, {
-      ...this.formatUserData(socket, false),
-    });
-
-    return user;
+    return await this.saveSocketState(socket, false);
   }
 
-  private formatUserData(socket: Socket, isConnected: boolean): UserEntity {
+  private async saveSocketState(socket: Socket, isConnected: boolean) {
     const id = socket.handshake.auth.id as string;
+    if (typeof id !== 'string') return null;
+
+    const user = await this.userRepo.fetch(id);
+    if (!user.id) return null;
+
+    return await this.userRepo.save(id, {
+      ...this.formatUserData(socket, id, user.name, isConnected),
+    });
+  }
+
+  private formatUserData(
+    socket: Socket,
+    id: string,
+    name: string,
+    isConnected: boolean,
+  ): UserEntity {
     return {
       id,
-      name: socket.handshake.auth.name as string,
+      name,
       isConnected,
       lastConnected: new Date(),
       socketId: socket.id,
