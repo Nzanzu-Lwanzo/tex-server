@@ -55,4 +55,8 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
     this.server.to(data.sendee.socketId).emit('message', message);
   }
+
+  handleDeviceDeleted(deviceID: string) {
+    this.server?.emit('userleft', { deviceID });
+  }
 }

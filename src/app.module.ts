@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { AppGateway } from './app.gateway';
 import { AppService } from './app.service';
 import { RedisModule } from './services/redis/redis.module';
 import { ApiModule } from './api/api.module';
@@ -9,10 +8,12 @@ import redisConfig from './lib/config/redis.config';
 import { RedisOmModule } from '@alpha018/nestjs-redisom';
 import { DeviceGuard } from './lib/guards/device.guard';
 import { MessageModule } from './services/repositories/message/message.module';
+import { GatewayModule } from './gateway.module';
 
 @Module({
   imports: [
     RedisModule,
+    GatewayModule,
     ApiModule,
     ConfigModule.forRoot({
       isGlobal: true,
@@ -35,6 +36,6 @@ import { MessageModule } from './services/repositories/message/message.module';
     UserModule,
     MessageModule,
   ],
-  providers: [AppService, AppGateway, DeviceGuard],
+  providers: [AppService, DeviceGuard],
 })
 export class AppModule {}

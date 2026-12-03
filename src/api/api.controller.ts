@@ -18,10 +18,16 @@ import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
 import { WsException } from '@nestjs/websockets';
 import { RegisterDeviceDto } from './api.dtos';
+import { UserRepository } from 'src/services/repositories/user/user.repository';
+import { AppGateway } from 'src/app.gateway';
 
 @Controller('api')
 export class ApiController {
-  constructor(private readonly apiService: ApiService) {}
+  constructor(
+    private readonly apiService: ApiService,
+    private readonly userRepository: UserRepository,
+    private readonly appGateway: AppGateway,
+  ) {}
 
   @UseGuards(DeviceGuard)
   @Get('/users')
@@ -61,6 +67,7 @@ export class ApiController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteUser(@RawHeaders('X-Device-ID', ParseUUIDPipe) deviceID: string) {
     await this.apiService.unregisterAccount(deviceID);
+    this.appGateway.handleDeviceDeleted(deviceID);
     return;
   }
 }

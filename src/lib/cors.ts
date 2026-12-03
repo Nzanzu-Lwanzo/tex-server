@@ -5,6 +5,7 @@ export const corsOptions: CorsOptions = {
     'http://localhost:5173',
     'http://10.255.66.162:5173',
     'http://192.168.43.240:5173',
+    'http://10.60.205.162:5173',
     'http://172.245.168.17:5173',
   ],
   credentials: true,
