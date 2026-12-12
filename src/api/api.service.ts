@@ -17,7 +17,10 @@ export class ApiService {
   }
 
   async findChatMessages(sendeeID: string, senderID: string) {
-    return await this.messageRepository.findAll(sendeeID, senderID);
+    return await this.messageRepository.findAllMessagesBetween(
+      sendeeID,
+      senderID,
+    );
   }
 
   async findUser(deviceID: string) {

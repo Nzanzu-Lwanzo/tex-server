@@ -9,6 +9,8 @@ import { RedisOmModule } from '@alpha018/nestjs-redisom';
 import { DeviceGuard } from './lib/guards/device.guard';
 import { MessageModule } from './services/repositories/message/message.module';
 import { GatewayModule } from './gateway.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import { CronjobModule } from './services/cronjob/cronjob.module';
 
 @Module({
   imports: [
@@ -33,8 +35,10 @@ import { GatewayModule } from './gateway.module';
         };
       },
     }),
+    ScheduleModule.forRoot(),
     UserModule,
     MessageModule,
+    CronjobModule,
   ],
   providers: [AppService, DeviceGuard],
 })

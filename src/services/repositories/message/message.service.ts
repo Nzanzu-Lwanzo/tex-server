@@ -17,7 +17,7 @@ export class MessageRepository {
     sendeeID: string,
   ) {
     // Let the id be auto-generated
-    return await this.messageRepo.save({
+    return await this.messageRepo.save(id, {
       id,
       text,
       sendeeID,
@@ -26,7 +26,7 @@ export class MessageRepository {
     });
   }
 
-  async findAll(u1: string, u2: string) {
+  async findAllMessagesBetween(u1: string, u2: string) {
     return await this.messageRepo
       .search()
       .where((search) =>
@@ -39,6 +39,10 @@ export class MessageRepository {
       .return.all();
   }
 
+  async findAll() {
+    return await this.messageRepo.search().return.all();
+  }
+
   async deleteAllMessagesBy(userID: string) {
     const ids = await this.messageRepo
       .search()
@@ -46,6 +50,10 @@ export class MessageRepository {
       .equalTo(userID)
       .allIds();
 
+    return await this.messageRepo.remove(ids);
+  }
+
+  async deleteAllMessagesWithIds(ids: string[]) {
     return await this.messageRepo.remove(ids);
   }
 }
