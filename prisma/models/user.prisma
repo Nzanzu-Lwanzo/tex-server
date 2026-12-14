@@ -5,4 +5,8 @@ model User {
     lastConnected DateTime?
     isConnected   Boolean   @default(false)
     createdAt     DateTime  @default(now())
+
+    // Relationships
+    rooms    UserJoinRoom[]
+    messages Message[]
 }

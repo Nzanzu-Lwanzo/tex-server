@@ -1,0 +1,11 @@
+model UserJoinRoom {
+    id         String @id @default(uuid())
+    user       User   @relation(fields: [userID], references: [id])
+    userID     String
+    room       Room   @relation(fields: [roomID], references: [id])
+    roomID     String
+    public_key String @db.Text
+    createdAt  String
+
+    @@unique([userID, roomID])
+}

@@ -1,0 +1,9 @@
+model Message {
+    id        String   @id @default(uuid())
+    text      String   @db.Text
+    sender    User     @relation(fields: [senderID], references: [id])
+    senderID  String
+    room      Room     @relation(fields: [roomID], references: [id])
+    roomID    String
+    createdAt DateTime @default(now())
+}
