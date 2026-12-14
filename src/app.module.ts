@@ -11,6 +11,8 @@ import { MessageModule } from './services/repositories/message/message.module';
 import { GatewayModule } from './gateway.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { CronjobModule } from './services/cronjob/cronjob.module';
+import { PrismaModule } from './services/prisma/prisma.module';
+import postgresConfig from './lib/config/postgres.config';
 
 @Module({
   imports: [
@@ -20,7 +22,7 @@ import { CronjobModule } from './services/cronjob/cronjob.module';
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      load: [redisConfig],
+      load: [redisConfig, postgresConfig],
     }),
     RedisOmModule.forRootAsync({
       inject: [ConfigService],
@@ -39,6 +41,7 @@ import { CronjobModule } from './services/cronjob/cronjob.module';
     UserModule,
     MessageModule,
     CronjobModule,
+    PrismaModule,
   ],
   providers: [AppService, DeviceGuard],
 })
