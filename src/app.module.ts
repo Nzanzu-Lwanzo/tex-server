@@ -2,10 +2,9 @@ import { Module } from '@nestjs/common';
 import { AppService } from './app.service';
 import { RedisModule } from './services/redis/redis.module';
 import { ApiModule } from './api/api.module';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { UserModule } from './services/repositories/user/user.module';
 import redisConfig from './lib/config/redis.config';
-import { RedisOmModule } from '@alpha018/nestjs-redisom';
 import { DeviceGuard } from './lib/guards/device.guard';
 import { MessageModule } from './services/repositories/message/message.module';
 import { GatewayModule } from './gateway.module';
@@ -23,19 +22,6 @@ import postgresConfig from './lib/config/postgres.config';
       isGlobal: true,
       cache: true,
       load: [redisConfig, postgresConfig],
-    }),
-    RedisOmModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory(config: ConfigService) {
-        const redisUsername = config.getOrThrow<string>('redis.username');
-        const redisPassword = config.getOrThrow<string>('redis.password');
-        const redisHost = config.getOrThrow<string>('redis.host');
-
-        return {
-          url: `redis://${redisUsername}:${redisPassword}@${redisHost}:6379`,
-          disableOfflineQueue: true,
-        };
-      },
     }),
     ScheduleModule.forRoot(),
     UserModule,
