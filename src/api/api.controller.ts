@@ -40,6 +40,12 @@ export class ApiController {
   }
 
   @UseGuards(DeviceGuard)
+  @Get('/rooms')
+  async findAllUserRooms(@RawHeaders('X-Device-ID') deviceID: string) {
+    return await this.apiService.findAllUserRooms(deviceID);
+  }
+
+  @UseGuards(DeviceGuard)
   @Get('/chat/:id/messages')
   async findRoomMessages(
     @Param('id', ParseUUIDPipe) roomID: string,

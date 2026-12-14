@@ -23,4 +23,19 @@ export class RoomRepository {
 
     return users.flatMap((value) => value.socketId as string);
   }
+
+  async getAllUserRooms(userID: string) {
+    return await this.prisma.room.findMany({
+      where: {
+        users: {
+          some: {
+            id: userID,
+          },
+        },
+      },
+      include: {
+        users: true,
+      },
+    });
+  }
 }
