@@ -1,59 +1,51 @@
-import { InjectRepository } from '@alpha018/nestjs-redisom';
 import { Injectable } from '@nestjs/common';
-import { MessageEntity } from './message.entity';
-import { EntityData, Repository } from 'redis-om';
+import { PrismaService } from 'src/services/prisma/prisma.service';
 
 @Injectable()
 export class MessageRepository {
-  constructor(
-    @InjectRepository(MessageEntity)
-    private readonly messageRepo: Repository<MessageEntity & EntityData>,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async create(
     // The id is client-side generated for optimistic update purposes
     { text, id }: { text: string; id: string },
     senderID: string,
-    sendeeID: string,
+    roomID: string,
   ) {
-    // Let the id be auto-generated
-    return await this.messageRepo.save(id, {
-      id,
-      text,
-      sendeeID,
-      senderID,
-      createdAt: new Date(),
+    return await this.prisma.message.create({
+      data: {
+        id,
+        text,
+        senderID,
+        roomID,
+      },
     });
   }
 
-  async findAllMessagesBetween(u1: string, u2: string) {
-    return await this.messageRepo
-      .search()
-      .where((search) =>
-        search.where('senderID').equalTo(u1).and('sendeeID').equalTo(u2),
-      )
-      .or((search) =>
-        search.where('senderID').equalTo(u2).and('sendeeID').equalTo(u1),
-      )
-      .sortBy('createdAt', 'ASC')
-      .return.all();
+  async findRoomMessages(senderID: string, roomID: string) {
+    return await this.prisma.message.findMany({
+      where: {
+        senderID,
+        roomID,
+      },
+      include: {
+        sender: true,
+      },
+    });
   }
 
-  async findAll() {
-    return await this.messageRepo.search().return.all();
-  }
-
-  async deleteAllMessagesBy(userID: string) {
-    const ids = await this.messageRepo
-      .search()
-      .where('senderID')
-      .equalTo(userID)
-      .allIds();
-
-    return await this.messageRepo.remove(ids);
+  async deleteAllMessagesBy(senderID: string) {
+    return await this.prisma.message.deleteMany({
+      where: {
+        senderID,
+      },
+    });
   }
 
   async deleteAllMessagesWithIds(ids: string[]) {
-    return await this.messageRepo.remove(ids);
+    return await this.prisma.message.deleteMany({
+      where: {
+        id: { in: ids },
+      },
+    });
   }
 }

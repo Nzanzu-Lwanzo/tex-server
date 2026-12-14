@@ -16,11 +16,8 @@ export class ApiService {
     return await this.userRepository.findAllUsers(deviceID, connected);
   }
 
-  async findChatMessages(sendeeID: string, senderID: string) {
-    return await this.messageRepository.findAllMessagesBetween(
-      sendeeID,
-      senderID,
-    );
+  async findRoomMessages(senderID: string, roomID: string) {
+    return await this.messageRepository.findRoomMessages(senderID, roomID);
   }
 
   async findUser(deviceID: string) {

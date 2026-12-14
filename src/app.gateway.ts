@@ -46,14 +46,17 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     if (!id) throw new WsException('Invalid authentication state.');
 
     const message = await this.messageRepository.create(
-      { id, text: data.text },
+      { id: data.id, text: data.text },
       id,
-      data.sendee.id,
+      data.roomID,
     );
 
     if (!message) throw new WsException('Failed saving, resend.');
 
-    this.server.to(data.sendee.socketId).emit('message', message);
+    // TODO : Get all connected users in this room
+    const connectedUsersInRoom = [];
+
+    this.server.to(connectedUsersInRoom).emit('message', message);
   }
 
   handleDeviceDeleted(deviceID: string) {

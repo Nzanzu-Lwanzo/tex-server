@@ -1,11 +1,10 @@
 import { Module } from '@nestjs/common';
 import { MessageRepository } from './message.service';
-import { RedisOmModule } from '@alpha018/nestjs-redisom';
-import { MessageEntity } from './message.entity';
+import { PrismaModule } from 'src/services/prisma/prisma.module';
 
 @Module({
   providers: [MessageRepository],
-  imports: [RedisOmModule.forFeature([MessageEntity])],
+  imports: [PrismaModule],
   exports: [MessageRepository],
 })
 export class MessageModule {}

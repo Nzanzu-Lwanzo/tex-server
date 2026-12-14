@@ -41,11 +41,11 @@ export class ApiController {
 
   @UseGuards(DeviceGuard)
   @Get('/chat/:id/messages')
-  async findChatMessages(
-    @Param('id', ParseUUIDPipe) sendeeID: string,
+  async findRoomMessages(
+    @Param('id', ParseUUIDPipe) roomID: string,
     @RawHeaders('X-Device-ID') senderID: string,
   ) {
-    return await this.apiService.findChatMessages(sendeeID, senderID);
+    return await this.apiService.findRoomMessages(senderID, roomID);
   }
 
   @UseGuards(DeviceGuard)
