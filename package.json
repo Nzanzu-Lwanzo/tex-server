@@ -23,7 +23,6 @@
     "prisma:generate": "pnx prisma@7.10.1 generate --schema ./prisma"
   },
   "dependencies": {
-    "@alpha018/nestjs-redisom": "^2.0.0",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^11.0.1",
