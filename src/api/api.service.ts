@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { MessageRepository } from 'src/services/repositories/message/message.service';
 import { UserRepository } from 'src/services/repositories/user/user.repository';
-import { RegisterDeviceDto } from './api.dtos';
+import { CreateRoomDto, RegisterDeviceDto } from './api.dtos';
 import { RoomRepository } from 'src/services/repositories/room/room.service';
 
 @Injectable()
@@ -11,6 +11,13 @@ export class ApiService {
     private readonly messageRepository: MessageRepository,
     private readonly roomRepository: RoomRepository,
   ) {}
+
+  async createRoom(deviceID: string, dto: CreateRoomDto) {
+    return await this.roomRepository.createRoom(
+      { id: deviceID, public_key: dto.public_key },
+      dto.ids,
+    );
+  }
 
   async findAllUsers(deviceID: string, connected?: boolean) {
     return await this.userRepository.findAllUsers(deviceID, connected);

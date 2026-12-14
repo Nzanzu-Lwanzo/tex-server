@@ -17,7 +17,7 @@ import { ApiService } from './api.service';
 import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
 import { WsException } from '@nestjs/websockets';
-import { RegisterDeviceDto } from './api.dtos';
+import { CreateRoomDto, RegisterDeviceDto } from './api.dtos';
 import { UserRepository } from 'src/services/repositories/user/user.repository';
 import { AppGateway } from 'src/app.gateway';
 
@@ -43,6 +43,15 @@ export class ApiController {
   @Get('/rooms')
   async findAllUserRooms(@RawHeaders('X-Device-ID') deviceID: string) {
     return await this.apiService.findAllUserRooms(deviceID);
+  }
+
+  @UseGuards(DeviceGuard)
+  @Post('/room')
+  async createRoom(
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Body(ValidationPipe) dto: CreateRoomDto,
+  ) {
+    return await this.apiService.createRoom(deviceID, dto);
   }
 
   @UseGuards(DeviceGuard)
