@@ -7,6 +7,5 @@ model User {
     createdAt     DateTime  @default(now())
 
     // Relationships
-    rooms    UserJoinRoom[]
     messages Message[]
 }

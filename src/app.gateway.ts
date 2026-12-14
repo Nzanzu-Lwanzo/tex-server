@@ -13,7 +13,6 @@ import { Server, Socket } from 'socket.io';
 import { UserRepository } from './services/repositories/user/user.repository';
 import type { IReceivedMessage } from './lib/@types';
 import { MessageRepository } from './services/repositories/message/message.service';
-import { RoomRepository } from './services/repositories/room/room.service';
 
 @WebSocketGateway({
   cors: corsOptions,
@@ -24,7 +23,6 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
   constructor(
     private readonly userRepository: UserRepository,
     private readonly messageRepository: MessageRepository,
-    private readonly roomRepository: RoomRepository,
   ) {}
 
   async handleConnection(client: Socket) {
@@ -50,14 +48,13 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     const message = await this.messageRepository.create(
       { id: data.id, text: data.text },
       id,
-      data.roomID,
+      data.sendeeID,
     );
 
     if (!message) throw new WsException('Failed saving, resend.');
 
-    const users = await this.roomRepository.getAllSocketsInRoom(data.roomID);
-
-    this.server.to(users).emit('message', message);
+    // TODO : Emit to who ?
+    this.server.to('').emit('message', message);
   }
 
   handleDeviceDeleted(deviceID: string) {

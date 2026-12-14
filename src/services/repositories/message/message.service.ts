@@ -9,23 +9,23 @@ export class MessageRepository {
     // The id is client-side generated for optimistic update purposes
     { text, id }: { text: string; id: string },
     senderID: string,
-    roomID: string,
+    sendeeID: string,
   ) {
     return await this.prisma.message.create({
       data: {
         id,
         text,
         senderID,
-        roomID,
+        sendeeID,
       },
     });
   }
 
-  async findRoomMessages(senderID: string, roomID: string) {
+  async findMessages(senderID: string, sendeeID: string) {
     return await this.prisma.message.findMany({
       where: {
         senderID,
-        roomID,
+        sendeeID,
       },
       include: {
         sender: true,

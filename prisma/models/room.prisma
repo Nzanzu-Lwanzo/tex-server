@@ -1,7 +1,0 @@
-model Room {
-    id        String         @id @default(uuid())
-    name      String?
-    messages  Message[]
-    users     UserJoinRoom[]
-    createdAt DateTime       @default(now())
-}

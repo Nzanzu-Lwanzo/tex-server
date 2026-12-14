@@ -3,7 +3,7 @@ export interface IReceivedMessage {
   id: string;
 
   // for now, device of the sendee (must always be set)
-  roomID: string;
+  sendeeID: string;
 
   text: string;
 }

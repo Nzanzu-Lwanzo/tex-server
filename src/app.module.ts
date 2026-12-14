@@ -11,7 +11,6 @@ import { GatewayModule } from './gateway.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { CronjobModule } from './services/cronjob/cronjob.module';
 import { PrismaModule } from './services/prisma/prisma.module';
-import { RoomModule } from './services/repositories/room/room.module';
 import postgresConfig from './lib/config/postgres.config';
 
 @Module({
@@ -29,7 +28,6 @@ import postgresConfig from './lib/config/postgres.config';
     MessageModule,
     CronjobModule,
     PrismaModule,
-    RoomModule,
   ],
   providers: [AppService, DeviceGuard],
 })

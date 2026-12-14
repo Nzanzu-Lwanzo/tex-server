@@ -17,7 +17,7 @@ import { ApiService } from './api.service';
 import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
 import { WsException } from '@nestjs/websockets';
-import { CreateRoomDto, RegisterDeviceDto } from './api.dtos';
+import { RegisterDeviceDto } from './api.dtos';
 import { UserRepository } from 'src/services/repositories/user/user.repository';
 import { AppGateway } from 'src/app.gateway';
 
@@ -40,27 +40,12 @@ export class ApiController {
   }
 
   @UseGuards(DeviceGuard)
-  @Get('/rooms')
-  async findAllUserRooms(@RawHeaders('X-Device-ID') deviceID: string) {
-    return await this.apiService.findAllUserRooms(deviceID);
-  }
-
-  @UseGuards(DeviceGuard)
-  @Post('/room')
-  async createRoom(
-    @RawHeaders('X-Device-ID') deviceID: string,
-    @Body(ValidationPipe) dto: CreateRoomDto,
-  ) {
-    return await this.apiService.createRoom(deviceID, dto);
-  }
-
-  @UseGuards(DeviceGuard)
   @Get('/chat/:id/messages')
-  async findRoomMessages(
-    @Param('id', ParseUUIDPipe) roomID: string,
+  async findMessages(
+    @Param('id', ParseUUIDPipe) sendeeID: string,
     @RawHeaders('X-Device-ID') senderID: string,
   ) {
-    return await this.apiService.findRoomMessages(senderID, roomID);
+    return await this.apiService.findMessages(senderID, sendeeID);
   }
 
   @UseGuards(DeviceGuard)
