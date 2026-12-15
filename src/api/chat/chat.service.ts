@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateChatDto } from './dto/create-chat.dto';
 import { PrismaService } from 'src/services/prisma/prisma.service';
 import { selectChat } from './chat.select';
+import { UpdateChatDto } from './dto/update-chat.dto';
 
 @Injectable()
 export class ChatService {
@@ -64,6 +65,36 @@ export class ChatService {
         profiles: {
           some: {
             id: deviceID,
+          },
+        },
+      },
+      select: selectChat,
+    });
+  }
+
+  async joinChat(
+    ids: { chatID: string; profileID: string },
+    deviceID: string,
+    dto: UpdateChatDto,
+  ) {
+    const { chatID, profileID } = ids;
+    return await this.prisma.chat.update({
+      where: {
+        id: chatID,
+        profiles: {
+          some: { id: profileID, userID: deviceID },
+        },
+      },
+      data: {
+        profiles: {
+          update: {
+            data: {
+              pubKey: dto.pubKey,
+              userID: deviceID,
+            },
+            where: {
+              id: profileID,
+            },
           },
         },
       },

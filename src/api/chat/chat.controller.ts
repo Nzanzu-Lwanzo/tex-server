@@ -9,11 +9,13 @@ import {
   UseGuards,
   ParseUUIDPipe,
   NotFoundException,
+  Patch,
 } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { CreateChatDto } from './dto/create-chat.dto';
 import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
+import { UpdateChatDto } from './dto/update-chat.dto';
 
 @Controller('chat')
 @UseGuards(DeviceGuard)
@@ -46,6 +48,21 @@ export class ChatController {
     const chat = await this.chatService.findOne(id, deviceID);
     if (!chat) throw new NotFoundException();
     return chat;
+  }
+
+  // Endpoint to be user by the other chat participant to send their public key
+  @Patch('join/:cid/profile/:pid')
+  async joinChat(
+    @Param('cid', ParseUUIDPipe) chatID: string,
+    @Param('pid', ParseUUIDPipe) profileID: string,
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Body(ValidationPipe) dto: UpdateChatDto,
+  ) {
+    return await this.chatService.joinChat(
+      { chatID, profileID },
+      deviceID,
+      dto,
+    );
   }
 
   @Delete(':id')
