@@ -21,7 +21,8 @@
     "prisma:dev": "pnx prisma@7.10.1 migrate dev",
     "prisma:prod": "pnx prisma@7.10.1 migrate deploy",
     "prisma:generate": "pnx prisma@7.10.1 generate --schema ./prisma",
-    "prisma:studio": "pnx prisma@7.10.1 studio"
+    "prisma:studio": "pnx prisma@7.10.1 studio",
+    "prisma:lint" : "pnx prisma@7.10.1 validate && pnx prisma@7.10.1 format"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
