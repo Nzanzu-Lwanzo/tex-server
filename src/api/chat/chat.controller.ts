@@ -51,7 +51,7 @@ export class ChatController {
   }
 
   // Endpoint to be user by the other chat participant to send their public key
-  @Patch('join/:cid/profile/:pid')
+  @Patch(':cid/profile/:pid/join')
   async joinChat(
     @Param('cid', ParseUUIDPipe) chatID: string,
     @Param('pid', ParseUUIDPipe) profileID: string,
