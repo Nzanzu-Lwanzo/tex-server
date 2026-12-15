@@ -7,6 +7,7 @@ import {
   Delete,
   ValidationPipe,
   UseGuards,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { CreateChatDto } from './dto/create-chat.dto';
@@ -29,6 +30,11 @@ export class ChatController {
   @Get()
   async findAll(@RawHeaders('X-Device-ID') deviceID: string) {
     return await this.chatService.findAll(deviceID);
+  }
+
+  @Get('messages/:id')
+  async findAllMessages(@Param('id', ParseUUIDPipe) id: string) {
+    return await this.chatService.findAllMessages(id);
   }
 
   @Get(':id')

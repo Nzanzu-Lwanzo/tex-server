@@ -36,6 +36,27 @@ export class ChatService {
     });
   }
 
+  async findAllMessages(id: string) {
+    return await this.prisma.chat.findUnique({
+      where: { id },
+      select: {
+        messages: {
+          select: {
+            id: true,
+            text: true,
+            sender: {
+              select: {
+                pubKey: true,
+                user: true,
+              },
+            },
+            createdAt: true,
+          },
+        },
+      },
+    });
+  }
+
   async findOne(id: string, deviceID: string) {
     return await this.prisma.chat.findUnique({
       where: {

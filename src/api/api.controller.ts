@@ -40,15 +40,6 @@ export class ApiController {
   }
 
   @UseGuards(DeviceGuard)
-  @Get('/chat/:id/messages')
-  async findMessages(
-    @Param('id', ParseUUIDPipe) sendeeID: string,
-    @RawHeaders('X-Device-ID') senderID: string,
-  ) {
-    return await this.apiService.findMessages(senderID, sendeeID);
-  }
-
-  @UseGuards(DeviceGuard)
   @Get('/device/:id')
   async findUser(@Param('id', ParseUUIDPipe) deviceID: string) {
     const user = await this.apiService.findUser(deviceID);

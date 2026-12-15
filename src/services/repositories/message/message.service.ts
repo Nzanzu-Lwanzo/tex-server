@@ -21,18 +21,6 @@ export class MessageRepository {
     });
   }
 
-  async findMessages(senderID: string, sendeeID: string) {
-    return await this.prisma.message.findMany({
-      where: {
-        senderID,
-        sendeeID,
-      },
-      include: {
-        sender: true,
-      },
-    });
-  }
-
   async deleteAllMessagesBy(senderID: string) {
     return await this.prisma.message.deleteMany({
       where: {

@@ -14,10 +14,6 @@ export class ApiService {
     return await this.userRepository.findAllUsers(deviceID, connected);
   }
 
-  async findMessages(senderID: string, sendeeID: string) {
-    return await this.messageRepository.findMessages(senderID, sendeeID);
-  }
-
   async findUser(deviceID: string) {
     return await this.userRepository.getOneUser(deviceID);
   }
