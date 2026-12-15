@@ -28,14 +28,18 @@ export class UserRepository {
   private async saveSocketState(socket: Socket, isConnected: boolean) {
     const id = socket.handshake.auth.id as string;
     if (typeof id !== 'string') return null;
-    return await this.prisma.user.update({
-      where: { id },
-      data: {
-        isConnected,
-        lastConnected: isConnected ? new Date() : undefined,
-        socketId: socket.id,
-      },
-    });
+    try {
+      return await this.prisma.user.update({
+        where: { id },
+        data: {
+          isConnected,
+          lastConnected: isConnected ? new Date() : undefined,
+          socketId: socket.id,
+        },
+      });
+    } catch {
+      return null;
+    }
   }
 
   async findAllUsers(deviceID: string, connected?: boolean) {

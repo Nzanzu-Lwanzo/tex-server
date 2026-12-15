@@ -49,7 +49,6 @@ export class ApiController {
 
   @Post('/register')
   async registerUser(@Body(ValidationPipe) dto: RegisterDeviceDto) {
-    console.log(dto);
     return await this.apiService.registerUser(dto);
   }
 
