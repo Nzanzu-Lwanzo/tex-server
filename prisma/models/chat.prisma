@@ -1,0 +1,6 @@
+model Chat {
+  id        String    @id @default(uuid())
+  profiles  Profile[]
+  messages  Message[]
+  createdAt DateTime  @default(now())
+}

@@ -1,0 +1,10 @@
+model Profile {
+  id           String    @id @default(uuid())
+  user         User      @relation("UserChatProfile", fields: [userID], references: [id])
+  userID       String
+  chat         Chat      @relation(fields: [chatID], references: [id])
+  chatID       String
+  pubKey       String
+  sentMessages Message[] @relation("Sender")
+  createdAt    DateTime
+}
