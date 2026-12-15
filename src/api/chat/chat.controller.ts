@@ -40,7 +40,10 @@ export class ChatController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.chatService.remove(+id);
+  async remove(
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Param('id') id: string,
+  ) {
+    return await this.chatService.remove(id, deviceID);
   }
 }

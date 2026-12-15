@@ -50,7 +50,16 @@ export class ChatService {
     });
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} chat`;
+  async remove(id: string, deviceID: string) {
+    return await this.prisma.chat.delete({
+      where: {
+        id,
+        profiles: {
+          some: {
+            id: deviceID,
+          },
+        },
+      },
+    });
   }
 }
