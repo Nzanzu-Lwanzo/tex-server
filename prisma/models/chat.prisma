@@ -3,4 +3,6 @@ model Chat {
   profiles  Profile[]
   messages  Message[]
   createdAt DateTime  @default(now())
+
+  @@map("chats")
 }

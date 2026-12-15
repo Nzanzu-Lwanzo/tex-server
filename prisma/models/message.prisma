@@ -6,4 +6,6 @@ model Message {
   chat      Chat     @relation(fields: [chatID], references: [id])
   chatID    String
   createdAt DateTime @default(now())
+
+  @@map("messages")
 }

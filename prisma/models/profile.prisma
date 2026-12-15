@@ -7,4 +7,6 @@ model Profile {
   pubKey       Json?
   sentMessages Message[] @relation("Sender")
   createdAt    DateTime  @default(now())
+
+  @@map("chat_profiles")
 }
