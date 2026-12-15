@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreateChatDto } from './dto/create-chat.dto';
 import { PrismaService } from 'src/services/prisma/prisma.service';
+import { selectChat } from './chat.select';
 
 @Injectable()
 export class ChatService {
@@ -18,23 +19,21 @@ export class ChatService {
           },
         },
       },
-      select: {
-        id: true,
-        profiles: {
-          select: {
-            id: true,
-            pubKey: true,
-            user: true,
-            createdAt: true,
-          },
-        },
-        createdAt: true,
-      },
+      select: selectChat,
     });
   }
 
-  findAll() {
-    return `This action returns all chat`;
+  async findAll(deviceID: string) {
+    return await this.prisma.chat.findMany({
+      where: {
+        profiles: {
+          some: {
+            id: deviceID,
+          },
+        },
+      },
+      select: selectChat,
+    });
   }
 
   findOne(id: number) {

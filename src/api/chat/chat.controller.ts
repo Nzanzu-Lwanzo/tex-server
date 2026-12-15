@@ -27,8 +27,8 @@ export class ChatController {
   }
 
   @Get()
-  findAll() {
-    return this.chatService.findAll();
+  async findAll(@RawHeaders('X-Device-ID') deviceID: string) {
+    return await this.chatService.findAll(deviceID);
   }
 
   @Get(':id')
