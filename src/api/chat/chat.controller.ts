@@ -8,6 +8,7 @@ import {
   ValidationPipe,
   UseGuards,
   ParseUUIDPipe,
+  NotFoundException,
 } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { CreateChatDto } from './dto/create-chat.dto';
@@ -42,7 +43,9 @@ export class ChatController {
     @RawHeaders('X-Device-ID') deviceID: string,
     @Param('id') id: string,
   ) {
-    return await this.chatService.findOne(id, deviceID);
+    const chat = await this.chatService.findOne(id, deviceID);
+    if (!chat) throw new NotFoundException();
+    return chat;
   }
 
   @Delete(':id')
