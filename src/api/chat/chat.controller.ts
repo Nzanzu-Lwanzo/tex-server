@@ -32,8 +32,11 @@ export class ChatController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.chatService.findOne(+id);
+  async findOne(
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Param('id') id: string,
+  ) {
+    return await this.chatService.findOne(id, deviceID);
   }
 
   @Delete(':id')

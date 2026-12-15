@@ -36,8 +36,18 @@ export class ChatService {
     });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} chat`;
+  async findOne(id: string, deviceID: string) {
+    return await this.prisma.chat.findUnique({
+      where: {
+        id,
+        profiles: {
+          some: {
+            id: deviceID,
+          },
+        },
+      },
+      select: selectChat,
+    });
   }
 
   remove(id: number) {
