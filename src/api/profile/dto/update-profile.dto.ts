@@ -1,7 +1,4 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { PickType } from '@nestjs/mapped-types';
+import { CreateChatDto } from 'src/api/chat/dto/create-chat.dto';
 
-export class UpdateProfileDto {
-  @IsString()
-  @IsNotEmpty()
-  pubKey: string;
-}
+export class UpdateProfileDto extends PickType(CreateChatDto, ['pubKey']) {}

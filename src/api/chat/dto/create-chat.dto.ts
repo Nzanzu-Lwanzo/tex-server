@@ -1,4 +1,4 @@
-import { IsArray, IsNotEmpty, IsString, IsUUID } from 'class-validator';
+import { IsArray, IsNotEmpty, IsObject, IsUUID } from 'class-validator';
 
 export class CreateChatDto {
   @IsUUID(4, { each: true })
@@ -6,7 +6,7 @@ export class CreateChatDto {
   @IsNotEmpty()
   ids: string[];
 
-  @IsString()
   @IsNotEmpty()
-  pubKey: string;
+  @IsObject()
+  pubKey: object;
 }
