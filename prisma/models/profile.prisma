@@ -4,7 +4,7 @@ model Profile {
   userID       String
   chat         Chat      @relation(fields: [chatID], references: [id])
   chatID       String
-  pubKey       String?
+  pubKey       Json?
   sentMessages Message[] @relation("Sender")
   createdAt    DateTime  @default(now())
 }
