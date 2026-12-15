@@ -6,7 +6,32 @@ import { PrismaService } from 'src/services/prisma/prisma.service';
 export class ChatService {
   constructor(private readonly prisma: PrismaService) {}
 
-  create(dto: CreateChatDto) {}
+  async create(deviceID: string, dto: CreateChatDto) {
+    return await this.prisma.chat.create({
+      data: {
+        profiles: {
+          createMany: {
+            data: [
+              { userID: deviceID, pubKey: dto.pubKey },
+              ...dto.ids.map((userID) => ({ userID })),
+            ],
+          },
+        },
+      },
+      select: {
+        id: true,
+        profiles: {
+          select: {
+            id: true,
+            pubKey: true,
+            user: true,
+            createdAt: true,
+          },
+        },
+        createdAt: true,
+      },
+    });
+  }
 
   findAll() {
     return `This action returns all chat`;

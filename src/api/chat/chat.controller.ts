@@ -1,14 +1,29 @@
-import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  ValidationPipe,
+  UseGuards,
+} from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { CreateChatDto } from './dto/create-chat.dto';
+import { DeviceGuard } from 'src/lib/guards/device.guard';
+import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
 
 @Controller('chat')
+@UseGuards(DeviceGuard)
 export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
   @Post()
-  create(@Body() dto: CreateChatDto) {
-    return this.chatService.create(dto);
+  async create(
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Body(ValidationPipe) dto: CreateChatDto,
+  ) {
+    return await this.chatService.create(deviceID, dto);
   }
 
   @Get()
