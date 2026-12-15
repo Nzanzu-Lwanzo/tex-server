@@ -5,18 +5,23 @@ import { PrismaService } from 'src/services/prisma/prisma.service';
 export class MessageRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(
-    // The id is client-side generated for optimistic update purposes
-    { text, id }: { text: string; id: string },
-    senderID: string,
-    sendeeID: string,
-  ) {
+  async create({
+    id,
+    text,
+    chatID,
+    deviceID,
+  }: {
+    id: string;
+    text: string;
+    chatID: string;
+    deviceID: string;
+  }) {
     return await this.prisma.message.create({
       data: {
         id,
         text,
-        senderID,
-        sendeeID,
+        chatID,
+        senderID: deviceID,
       },
     });
   }

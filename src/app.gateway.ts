@@ -42,19 +42,19 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @MessageBody() data: IReceivedMessage,
     @ConnectedSocket() client: Socket,
   ) {
-    const id = client.handshake.auth.id as string;
-    if (!id) throw new WsException('Invalid authentication state.');
+    const deviceID = client.handshake.auth.deviceID as string;
+    if (!deviceID) throw new WsException('Invalid authentication state.');
 
-    const message = await this.messageRepository.create(
-      { id: data.id, text: data.text },
-      id,
-      data.sendeeID,
-    );
+    const message = await this.messageRepository.create({
+      id: data.id,
+      text: data.text,
+      chatID: data.chatID,
+      deviceID,
+    });
 
     if (!message) throw new WsException('Failed saving, resend.');
 
-    // TODO : Emit to who ?
-    this.server.to('').emit('message', message);
+    this.server.to(data.socketID).emit('message', message);
   }
 
   handleDeviceDeleted(deviceID: string) {
