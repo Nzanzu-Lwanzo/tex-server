@@ -6,5 +6,5 @@ model Profile {
   chatID       String
   pubKey       String
   sentMessages Message[] @relation("Sender")
-  createdAt    DateTime
+  createdAt    DateTime  @default(now())
 }
