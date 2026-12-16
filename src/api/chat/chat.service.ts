@@ -29,7 +29,7 @@ export class ChatService {
       where: {
         profiles: {
           some: {
-            id: deviceID,
+            userID: deviceID,
           },
         },
       },
