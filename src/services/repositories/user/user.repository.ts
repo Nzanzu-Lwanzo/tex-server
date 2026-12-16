@@ -47,6 +47,15 @@ export class UserRepository {
       where: {
         id: { not: deviceID },
         isConnected: typeof connected === 'undefined' ? undefined : connected,
+        Profiles: {
+          none: {
+            chat: {
+              profiles: {
+                some: { userID: deviceID },
+              },
+            },
+          },
+        },
       },
     });
   }
