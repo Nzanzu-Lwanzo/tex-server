@@ -64,7 +64,7 @@ export class ChatService {
         id,
         profiles: {
           some: {
-            id: deviceID,
+            userID: deviceID,
           },
         },
       },
