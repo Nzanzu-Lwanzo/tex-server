@@ -10,7 +10,16 @@ export class ProfileService {
     return await this.prisma.profile.findUnique({
       where: {
         id,
-        userID: deviceID,
+        chat: {
+          profiles: {
+            some: {
+              userID: deviceID,
+            },
+          },
+        },
+      },
+      include: {
+        user: true,
       },
     });
   }
