@@ -6,7 +6,7 @@ model User {
   isConnected   Boolean   @default(false)
   createdAt     DateTime  @default(now())
 
-  Profiles Profile[] @relation("UserChatProfile")
+  profiles Profile[] @relation("UserChatProfile")
 
   @@map("users")
 }
