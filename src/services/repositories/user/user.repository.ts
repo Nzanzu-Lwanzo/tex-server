@@ -36,6 +36,15 @@ export class UserRepository {
           lastConnected: isConnected ? new Date() : undefined,
           socketId: socket.id,
         },
+        include: {
+          profiles: {
+            select: {
+              id: true,
+              chatID: true,
+              createdAt: true,
+            },
+          },
+        },
       });
     } catch {
       return null;
