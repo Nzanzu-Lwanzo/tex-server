@@ -12,5 +12,5 @@ export const corsOptions: CorsOptions = {
     'https://172.245.168.17:5173',
   ],
   credentials: true,
-  methods: ['GET', 'POST', 'DELETE'],
+  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
 };
