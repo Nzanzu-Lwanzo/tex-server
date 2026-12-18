@@ -37,10 +37,28 @@ export class UserRepository {
           socketId: socket.id,
         },
         include: {
+          // Select profiles that belong to chat of this user
           profiles: {
+            where: {
+              chat: {
+                profiles: {
+                  some: {
+                    userID: id,
+                  },
+                },
+              },
+            },
             select: {
               id: true,
-              chatID: true,
+              chat: {
+                select: {
+                  profiles: {
+                    select: {
+                      userID: true,
+                    },
+                  },
+                },
+              },
               createdAt: true,
             },
           },
@@ -56,7 +74,7 @@ export class UserRepository {
       where: {
         id: { not: deviceID },
         isConnected: typeof connected === 'undefined' ? undefined : connected,
-        Profiles: {
+        profiles: {
           none: {
             chat: {
               profiles: {
