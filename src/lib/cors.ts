@@ -9,6 +9,7 @@ export const corsOptions: CorsOptions = {
     'https://10.202.233.162:5173',
     'https://10.211.194.162:5173',
     'https://10.187.103.162:5173',
+    'https://10.242.186.162:5173',
     'https://172.245.168.17:5173',
   ],
   credentials: true,
