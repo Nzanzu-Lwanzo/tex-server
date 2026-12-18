@@ -11,4 +11,6 @@ export const selectChat: ChatSelect = {
     },
   },
   createdAt: true,
+  key: true,
+  keyAuthorID: true,
 };
