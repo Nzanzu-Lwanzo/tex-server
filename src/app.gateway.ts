@@ -42,7 +42,7 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @MessageBody() data: IReceivedMessage,
     @ConnectedSocket() client: Socket,
   ) {
-    const deviceID = client.handshake.auth.deviceID as string;
+    const deviceID = client.handshake.auth.id as string;
     if (!deviceID) throw new WsException('Invalid authentication state.');
 
     const message = await this.messageRepository.create({
