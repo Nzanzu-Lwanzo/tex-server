@@ -9,19 +9,19 @@ export class MessageRepository {
     id,
     text,
     chatID,
-    deviceID,
+    profileID,
   }: {
     id: string;
     text: string;
     chatID: string;
-    deviceID: string;
+    profileID: string;
   }) {
     return await this.prisma.message.create({
       data: {
         id,
         text,
         chatID,
-        senderID: deviceID,
+        senderID: profileID,
       },
     });
   }

@@ -4,4 +4,5 @@ export interface IReceivedMessage {
   text: string;
   chatID: string;
   socketID: string;
+  profileID: string;
 }

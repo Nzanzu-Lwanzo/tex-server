@@ -49,7 +49,7 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
       id: data.id,
       text: data.text,
       chatID: data.chatID,
-      deviceID,
+      profileID: data.profileID,
     });
 
     if (!message) throw new WsException('Failed saving, resend.');
