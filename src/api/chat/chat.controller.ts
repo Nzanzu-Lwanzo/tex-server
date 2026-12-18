@@ -67,11 +67,10 @@ export class ChatController {
 
   @Patch(':id/key')
   async saveKey(
-    @RawHeaders('X-Device-ID') deviceID: string,
     @Body(ValidationPipe) dto: StoreChatKeyDto,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return await this.chatService.saveKey(id, deviceID, dto);
+    return await this.chatService.saveKey(id, dto);
   }
 
   @Delete(':id')

@@ -128,12 +128,12 @@ export class ChatService {
     });
   }
 
-  async saveKey(id: string, deviceID: string, dto: StoreChatKeyDto) {
+  async saveKey(id: string, dto: StoreChatKeyDto) {
     return await this.prisma.chat.update({
       where: { id },
       data: {
         key: dto.key,
-        keyAuthorID: deviceID,
+        keyAuthorID: dto.profileID,
       },
       select: selectChat,
     });
