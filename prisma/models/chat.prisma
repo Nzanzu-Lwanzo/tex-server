@@ -3,7 +3,7 @@ model Chat {
   profiles    Profile[] @relation("ChatProfiles")
   messages    Message[]
   createdAt   DateTime  @default(now())
-  key         Json?
+  key         String?   @db.Text
   keyAuthor   Profile?  @relation("ChatKeyAuthor", fields: [keyAuthorID], references: [id])
   keyAuthorID String?
 
