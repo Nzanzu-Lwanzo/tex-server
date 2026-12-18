@@ -36,30 +36,17 @@ export class UserRepository {
           lastConnected: isConnected ? new Date() : undefined,
           socketId: socket.id,
         },
-        include: {
-          // Select profiles that belong to chat of this user
+        select: {
+          id: true,
+          isConnected: true,
           profiles: {
             where: {
-              chat: {
-                profiles: {
-                  some: {
-                    userID: id,
-                  },
-                },
-              },
+              userID: id,
             },
             select: {
               id: true,
-              chat: {
-                select: {
-                  profiles: {
-                    select: {
-                      userID: true,
-                    },
-                  },
-                },
-              },
-              createdAt: true,
+              chatID: true,
+              userID: true,
             },
           },
         },
