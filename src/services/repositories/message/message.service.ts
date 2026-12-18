@@ -23,6 +23,14 @@ export class MessageRepository {
         chatID,
         senderID: profileID,
       },
+      include: {
+        sender: {
+          select: {
+            pubKey: true,
+            user: true,
+          },
+        },
+      },
     });
   }
 
