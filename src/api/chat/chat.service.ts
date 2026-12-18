@@ -9,19 +9,45 @@ export class ChatService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(deviceID: string, dto: CreateChatDto) {
-    return await this.prisma.chat.create({
-      data: {
+    const foundChat = await this.prisma.chat.findFirst({
+      where: {
         profiles: {
-          createMany: {
-            data: [
-              { userID: deviceID, pubKey: dto.pubKey },
-              ...dto.ids.map((userID) => ({ userID })),
-            ],
+          some: {
+            userID: deviceID,
+          },
+        },
+        AND: {
+          profiles: {
+            some: {
+              userID: {
+                in: dto.ids,
+              },
+            },
           },
         },
       },
       select: selectChat,
     });
+
+    // Do not create a chat between two users if one exists already
+    return (
+      foundChat ||
+      (async () => {
+        return await this.prisma.chat.create({
+          data: {
+            profiles: {
+              createMany: {
+                data: [
+                  { userID: deviceID, pubKey: dto.pubKey },
+                  ...dto.ids.map((userID) => ({ userID })),
+                ],
+              },
+            },
+          },
+          select: selectChat,
+        });
+      })()
+    );
   }
 
   async findAll(deviceID: string) {
