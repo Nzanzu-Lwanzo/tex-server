@@ -15,7 +15,7 @@ import { ChatService } from './chat.service';
 import { CreateChatDto } from './dto/create-chat.dto';
 import { DeviceGuard } from 'src/lib/guards/device.guard';
 import { RawHeaders } from 'src/lib/decorators/raw-headers.decorator';
-import { UpdateChatDto } from './dto/update-chat.dto';
+import { StoreChatKeyDto, UpdateChatDto } from './dto/update-chat.dto';
 
 @Controller('chat')
 @UseGuards(DeviceGuard)
@@ -63,6 +63,15 @@ export class ChatController {
       deviceID,
       dto,
     );
+  }
+
+  @Patch(':id/key')
+  async saveKey(
+    @RawHeaders('X-Device-ID') deviceID: string,
+    @Body(ValidationPipe) dto: StoreChatKeyDto,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return await this.chatService.saveKey(id, deviceID, dto);
   }
 
   @Delete(':id')

@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateChatDto } from './dto/create-chat.dto';
 import { PrismaService } from 'src/services/prisma/prisma.service';
 import { selectChat } from './chat.select';
-import { UpdateChatDto } from './dto/update-chat.dto';
+import { StoreChatKeyDto, UpdateChatDto } from './dto/update-chat.dto';
 
 @Injectable()
 export class ChatService {
@@ -123,6 +123,17 @@ export class ChatService {
             },
           },
         },
+      },
+      select: selectChat,
+    });
+  }
+
+  async saveKey(id: string, deviceID: string, dto: StoreChatKeyDto) {
+    return await this.prisma.chat.update({
+      where: { id },
+      data: {
+        key: dto.key,
+        keyAuthorID: deviceID,
       },
       select: selectChat,
     });
