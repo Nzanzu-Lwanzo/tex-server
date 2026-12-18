@@ -37,8 +37,6 @@ export class UserRepository {
           socketId: socket.id,
         },
         select: {
-          id: true,
-          isConnected: true,
           profiles: {
             where: {
               userID: id,
