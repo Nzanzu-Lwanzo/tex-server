@@ -2,11 +2,13 @@ model Profile {
   id           String    @id @default(uuid())
   user         User      @relation("UserChatProfile", fields: [userID], references: [id])
   userID       String
-  chat         Chat      @relation(fields: [chatID], references: [id])
+  chat         Chat      @relation("ChatProfiles", fields: [chatID], references: [id])
   chatID       String
   pubKey       Json?
   sentMessages Message[] @relation("Sender")
   createdAt    DateTime  @default(now())
+
+  chatKeysGenerated Chat[] @relation("ChatKeyAuthor")
 
   @@map("chat_profiles")
 }
