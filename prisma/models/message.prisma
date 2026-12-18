@@ -1,6 +1,6 @@
 model Message {
   id        String   @id @default(uuid())
-  text      String   @db.Text
+  text      Json
   sender    Profile  @relation("Sender", fields: [senderID], references: [id])
   senderID  String
   chat      Chat     @relation(fields: [chatID], references: [id])
