@@ -1,0 +1,11 @@
+model Message {
+  id        String   @id @default(uuid())
+  text      Json
+  sender    Profile  @relation("Sender", fields: [senderID], references: [id])
+  senderID  String
+  chat      Chat     @relation(fields: [chatID], references: [id])
+  chatID    String
+  createdAt DateTime @default(now())
+
+  @@map("messages")
+}

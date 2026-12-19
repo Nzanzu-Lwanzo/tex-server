@@ -24,6 +24,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     try {
       client = await createClient({
         url: `redis://${redisUsername}:${redisPassword}@${redisHost}:6379`,
+        disableOfflineQueue: true,
       }).connect();
     } catch {
       this.logger.error('Failed to create Redis client', RedisService.name);

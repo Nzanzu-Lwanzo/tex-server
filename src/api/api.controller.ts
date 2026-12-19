@@ -40,15 +40,6 @@ export class ApiController {
   }
 
   @UseGuards(DeviceGuard)
-  @Get('/chat/:id/messages')
-  async findChatMessages(
-    @Param('id', ParseUUIDPipe) sendeeID: string,
-    @RawHeaders('X-Device-ID') senderID: string,
-  ) {
-    return await this.apiService.findChatMessages(sendeeID, senderID);
-  }
-
-  @UseGuards(DeviceGuard)
   @Get('/device/:id')
   async findUser(@Param('id', ParseUUIDPipe) deviceID: string) {
     const user = await this.apiService.findUser(deviceID);
@@ -58,7 +49,6 @@ export class ApiController {
 
   @Post('/register')
   async registerUser(@Body(ValidationPipe) dto: RegisterDeviceDto) {
-    console.log(dto);
     return await this.apiService.registerUser(dto);
   }
 

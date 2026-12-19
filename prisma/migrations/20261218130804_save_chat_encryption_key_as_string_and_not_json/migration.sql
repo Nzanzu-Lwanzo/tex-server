@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "chats" ALTER COLUMN "key" SET DATA TYPE TEXT;

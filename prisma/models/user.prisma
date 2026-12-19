@@ -1,0 +1,12 @@
+model User {
+  id            String    @id @default(uuid())
+  name          String    @unique
+  socketId      String?   @unique
+  lastConnected DateTime?
+  isConnected   Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+
+  profiles Profile[] @relation("UserChatProfile")
+
+  @@map("users")
+}

@@ -1,10 +1,8 @@
 export interface IReceivedMessage {
-  // device of the sendee (must always be set)
-  sendee: {
-    id: string;
-    name: string;
-    socketId: string;
-  };
-  text: string;
+  // id of the message (generated client side for optimistic update purpose)
   id: string;
+  text: string;
+  chatID: string;
+  socketID: string;
+  profileID: string;
 }
