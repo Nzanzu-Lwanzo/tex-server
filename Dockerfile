@@ -63,4 +63,4 @@ USER node
 
 EXPOSE 5500
 
-CMD ["node", "dist/main.js"]
+CMD ["sh", "-c", "exec node dist/main.js"]
