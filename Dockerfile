@@ -27,7 +27,7 @@ FROM base AS build
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 
-RUN pnx prisma@7.10.1 generate --schema ./prisma
+RUN pnpx prisma@7.10.1 generate --schema ./prisma
 RUN pnpm build
 
 # Remove development dependencies
