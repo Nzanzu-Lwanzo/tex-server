@@ -51,8 +51,8 @@ COPY --from=build /app/package.json ./package.json
 # Copy compiled application
 COPY --from=build /app/dist ./dist
 
-# Copy Prisma files
-COPY --from=build /app/generated ./generated
+# Copy Prisma generated files
+COPY --from=build /app/dist/generated ./generated
 
 # Include Prisma's runtime migration configuration and migration history
 COPY --from=build /app/prisma7.config.ts ./prisma7.config.ts
