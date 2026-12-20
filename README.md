@@ -133,6 +133,8 @@ The HTTP API and Socket.IO gateway listen on `http://localhost:5500` by default.
 | `pnpm prisma:lint` | Validate and format the Prisma schema |
 | `pnpm prisma:reset` | Reset the development database |
 
+After Nest compiles the application, `scripts/flatten-dist.js` moves the compiled files from `dist/src/` to `dist/`. This keeps the entry point at `dist/main.js` for both `pnpm start:prod` and the Docker image, while leaving other build output in place.
+
 No test files are currently included in the repository.
 
 ## HTTP API
