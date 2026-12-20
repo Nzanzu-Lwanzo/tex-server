@@ -59,4 +59,4 @@ USER node
 
 EXPOSE 5500
 
-CMD ["node", "dist/main.js"]
+CMD ["node", "app/dist/main.js"]
