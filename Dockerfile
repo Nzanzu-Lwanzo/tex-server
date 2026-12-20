@@ -63,4 +63,4 @@ USER node
 
 EXPOSE 5500
 
-CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy --config ./prisma7.config.ts && exec node dist/main.js"]
+CMD ["node", "dist/main.js"]

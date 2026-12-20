@@ -281,7 +281,7 @@ Run the container with an explicit environment or an environment file:
 docker run --rm -p 5500:5500 --env-file .env tex-backend
 ```
 
-The container uses Node.js 24 Alpine, runs as the `node` user, exposes port `5500`, applies pending Prisma migrations with `prisma migrate deploy`, and then starts `dist/main.js`. Configure `DATABASE_URL` in the container environment. If migrations fail, the application does not start.
+The container uses Node.js 24 Alpine, runs as the `node` user, exposes port `5500`, and starts `dist/main.js`. The deployment workflow applies pending Prisma migrations inside the backend container after recreation, using that container's configured environment (including `DATABASE_URL`).
 
 The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and publishes `tex-backend` to Docker Hub on pushes to `main`, then connects by SSH and recreates the Docker Compose deployment.
 

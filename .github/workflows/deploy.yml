@@ -51,3 +51,6 @@ jobs:
 
                       # Recreate the containers
                       docker compose up -d --force-recreate
+
+                      # Apply pending migrations using the backend container's environment
+                      docker exec tex-backend ./node_modules/.bin/prisma migrate deploy --config ./prisma7.config.ts
