@@ -51,6 +51,3 @@ jobs:
 
                       # Recreate the containers
                       docker compose up -d --force-recreate
-
-                      # Run database migrations
-                      docker container exec -d tex-backend pn prisma:prod

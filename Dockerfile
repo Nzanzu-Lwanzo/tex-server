@@ -54,9 +54,13 @@ COPY --from=build /app/dist ./dist
 # Copy Prisma files
 COPY --from=build /app/generated ./generated
 
+# Include Prisma's runtime migration configuration and migration history
+COPY --from=build /app/prisma7.config.ts ./prisma7.config.ts
+COPY --from=build /app/prisma/migrations ./prisma/migrations
+
 # Run as non-root user
 USER node
 
 EXPOSE 5500
 
-CMD ["node", "app/dist/main.js"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy --config ./prisma7.config.ts && exec node dist/main.js"]
