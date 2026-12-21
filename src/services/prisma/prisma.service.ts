@@ -11,7 +11,7 @@ export class PrismaService
   constructor(private readonly config: ConfigService) {
     super({
       adapter: new PrismaPg({
-        connectionString: config.getOrThrow('postgres.url'),
+        connectionString: config.get('postgres.url', process.env.DATABASE_URL),
       }),
     });
   }
