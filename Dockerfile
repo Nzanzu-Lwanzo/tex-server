@@ -56,7 +56,7 @@ COPY --from=build /app/generated ./generated
 
 # Include Prisma's runtime migration configuration and migration history
 COPY --from=build /app/prisma7.config.ts ./prisma7.config.ts
-COPY --from=build /app/prisma/migrations ./prisma/migrations
+COPY --from=build /app/prisma ./prisma
 
 # Run as non-root user
 USER node
