@@ -1,6 +1,6 @@
-import { ChatSelect } from 'generated/prisma/models';
+import type { Prisma } from 'generated/prisma';
 
-export const selectChat: ChatSelect = {
+export const selectChat: Prisma.ChatSelect = {
   id: true,
   profiles: {
     select: {
