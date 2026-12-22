@@ -5,6 +5,7 @@ model User {
   lastConnected DateTime?
   isConnected   Boolean   @default(false)
   createdAt     DateTime  @default(now())
+  subscriptions Json?
 
   profiles Profile[] @relation("UserChatProfile")
 
