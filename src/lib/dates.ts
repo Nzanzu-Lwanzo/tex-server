@@ -11,12 +11,14 @@ export const getDateDiffToNow = (
   return DateTime.now().diff(date, unit)[get];
 };
 
-export const formatLogDate = (date: string | Date) => {
+export const formatLogDate = (date: string | Date, withSeconds = false) => {
   const _date = DateTime.fromJSDate(
     typeof date === 'string' ? new Date(date) : date,
   );
 
   if (!_date.isValid) return;
 
-  return `${_date.day}.${_date.monthShort}.${_date.year} at ${_date.hour}:${_date.minute}`;
+  return `${_date.day}.${_date.monthShort}.${_date.year} at ${_date.hour}:${_date.minute}`.concat(
+    withSeconds ? `:${_date.second}` : '',
+  );
 };
