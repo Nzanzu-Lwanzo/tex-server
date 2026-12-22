@@ -100,5 +100,8 @@
   "packageManager": "pnpm@11.7.0",
   "engines": {
     "node": "24.16.0"
+  },
+  "imports": {
+    "#prisma-client": "./generated/prisma/index.js"
   }
 }
