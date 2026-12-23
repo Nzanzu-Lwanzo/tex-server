@@ -13,10 +13,10 @@ export class RequestMiddleware implements NestMiddleware {
     const method = req.method;
     const path = req.originalUrl;
     const status = res.statusCode;
-    const protocol = req.protocol;
+    const hostname = req.hostname;
 
     this.logger.debug(
-      `(${protocol}) ${method} : ${path} -> ${status} [${formatLogDate(new Date(), true)}]`,
+      `(${hostname}) ${method} : ${path} -> ${status} [${formatLogDate(new Date(), true)}]`,
     );
     next();
   }
