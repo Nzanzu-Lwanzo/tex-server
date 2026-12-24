@@ -13,6 +13,7 @@ import { Server, Socket } from 'socket.io';
 import { UserRepository } from './services/repositories/user/user.repository';
 import type { IReceivedMessage } from './lib/@types';
 import { MessageRepository } from './services/repositories/message/message.service';
+import { FirebaseMessaging } from './services/firebase/messaging.service';
 
 @WebSocketGateway({
   cors: corsOptions,
@@ -23,6 +24,7 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
   constructor(
     private readonly userRepository: UserRepository,
     private readonly messageRepository: MessageRepository,
+    private readonly firebaseMessagingService: FirebaseMessaging,
   ) {}
 
   async handleConnection(client: Socket) {
@@ -55,6 +57,19 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
     if (!message) throw new WsException('Failed saving, resend.');
 
     this.server.to(data.socketID).emit('message', message);
+
+    // Send Push notifications
+    const sendee = await this.userRepository.getOneUser(data.sendeeID);
+    if (sendee) {
+      await this.firebaseMessagingService.pusNotification(
+        sendee.subscriptions,
+        {
+          text: message.text,
+          chatID: message.chatID,
+          senderName: message.sender.user.name,
+        },
+      );
+    }
   }
 
   handleDeviceDeleted(deviceID: string) {
