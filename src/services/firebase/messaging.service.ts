@@ -24,6 +24,9 @@ export class FirebaseMessaging extends FirebaseService {
         body: JSON.stringify(text),
       },
       topic: chatID,
+      data: {
+        chatID,
+      },
     });
   }
 }
