@@ -7,10 +7,11 @@ import { GatewayModule } from 'src/gateway.module';
 import { ChatModule } from './chat/chat.module';
 import { ProfileModule } from './profile/profile.module';
 import { NotificationModule } from './notification/notification.module';
+import { DeviceGuard } from 'src/lib/guards/device.guard';
 
 @Module({
   controllers: [ApiController],
-  providers: [ApiService],
+  providers: [ApiService, DeviceGuard],
   imports: [
     UserModule,
     MessageModule,
