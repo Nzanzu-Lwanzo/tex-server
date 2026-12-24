@@ -5,7 +5,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  app.use('trust proxy', 1);
+  app.set('trust proxy', 1);
   app.enableCors(corsOptions);
   await app.listen(process.env.PORT ?? 5500);
 }
