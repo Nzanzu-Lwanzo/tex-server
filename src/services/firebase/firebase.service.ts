@@ -1,11 +1,17 @@
 import { Injectable } from '@nestjs/common';
-import { applicationDefault, getApps, initializeApp } from 'firebase-admin';
+import {
+  App,
+  applicationDefault,
+  getApps,
+  initializeApp,
+} from 'firebase-admin';
 
 @Injectable()
 export class FirebaseService {
+  app: App | undefined;
   constructor() {
     if (!getApps().length) {
-      initializeApp({
+      this.app = initializeApp({
         credential: applicationDefault(),
       });
     }
