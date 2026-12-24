@@ -64,15 +64,9 @@ export class AppGateway implements OnGatewayConnection, OnGatewayDisconnect {
       await this.firebaseMessagingService.pusNotification(
         sendee.subscriptions,
         {
-          id: message.id,
           text: message.text,
           chatID: message.chatID,
-          createdAt: message.createdAt.toString(),
-          user: {
-            id: message.sender.user.id,
-            name: message.sender.user.name,
-            socketID: message.sender.user.socketId,
-          },
+          senderName: message.sender.user.name,
         },
       );
     }

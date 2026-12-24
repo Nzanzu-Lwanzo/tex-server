@@ -8,19 +8,22 @@ export class FirebaseMessaging extends FirebaseService {
   async pusNotification(fids: string[], message: IPushNotificationParam) {
     return await Promise.all(
       fids.map((fid) => {
-        return this.send(message, fid);
+        return this.send(fid, message);
       }),
     );
   }
 
-  private async send(message: IPushNotificationParam, fid: string) {
+  private async send(
+    fid: string,
+    { chatID, senderName, text }: IPushNotificationParam,
+  ) {
     return getMessaging(this.app).send({
       fid,
       notification: {
-        title: message.user.name,
-        body: JSON.stringify(message),
+        title: senderName,
+        body: JSON.stringify(text),
       },
-      topic: message.chatID,
+      topic: chatID,
     });
   }
 }
