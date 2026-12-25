@@ -53,7 +53,8 @@ jobs:
                       UID=$(docker run --rm lwanzo/tex-backend:latest id -u)
                       GID=$(docker run --rm lwanzo/tex-backend:latest id -g)
 
-                      sudo mkdir -p /home/project/tex/backend
+                      # Create the bind-mount source before Docker does, so it gets the app user's ownership.
+                      sudo mkdir -p /home/project/tex/backend/.logs
                       sudo chown -R "$UID:$GID" /home/project/tex/backend
                       sudo chmod -R 775 /home/project/tex/backend
 
