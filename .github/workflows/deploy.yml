@@ -49,6 +49,14 @@ jobs:
                       # Pull the latest version of the image that's on the registry
                       docker pull ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}
 
+                      # Allow user to write to host log directory  
+                      UID=$(docker run --rm lwanzo/tex-backend:latest id -u)
+                      GID=$(docker run --rm lwanzo/tex-backend:latest id -g)
+
+                      sudo mkdir -p /home/project/tex/backend
+                      sudo chown -R "$UID:$GID" /home/project/tex/backend
+                      sudo chmod -R 775 /home/project/tex/backend
+
                       # Recreate the containers
                       docker compose up -d --force-recreate
 
