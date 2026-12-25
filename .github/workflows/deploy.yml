@@ -55,8 +55,8 @@ jobs:
 
                       # Create the bind-mount source before Docker does, so it gets the app user's ownership.
                       sudo mkdir -p /home/project/tex/backend/.logs
-                      sudo chown -R "$UID:$GID" /home/project/tex/backend
-                      sudo chmod -R 775 /home/project/tex/backend
+                      sudo chown -R "$UID:$GID" /home/project/tex/backend/.logs
+                      sudo chmod -R 775 /home/project/tex/backend/.logs
 
                       # Recreate the containers
                       docker compose up -d --force-recreate
